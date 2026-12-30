@@ -7,3 +7,4 @@ output/
 .vercel/
 pipeline/raw/
 pipeline/cache/
+.vercel
