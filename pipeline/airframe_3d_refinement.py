@@ -399,13 +399,44 @@ def build_3d_sculpted_windows_and_doors(code, entry, prim_norm, prim_fns, fus_ra
         MAT_DOOR_RED:     ([], []),
     }
 
-    is_pano = code in ("A359", "A35K", "B789", "B788", "B78X")
-    # 3-layer 3D architectural window geometry: outer beveled silver frame -> inner dark rubber gasket reveal -> recessed mirror glass!
-    w_hw = (0.142 if is_pano else 0.129) * u_per_m
-    w_hh = (0.224 if is_pano else 0.184) * u_per_m
-    w_cr = (0.115 if is_pano else 0.103) * u_per_m
-    seal_w = 0.013 * u_per_m
-    bz_w   = 0.028 * u_per_m
+    # Fact-researched 1:1 metric cabin window specifications (width_m, height_m, corner_frac, bezel_m, electrochromic)
+    # Sources: Airbus ACAP / Boeing Specifications / COMAC / Embraer / Bombardier / ATR published passenger window cutouts.
+    CABIN_WINDOW_SPECS = {
+        "B788": (0.272, 0.467, 0.39, 0.026, True),   # Dreamliner 10.7" x 18.4" smart electrochromic (no physical shades!)
+        "B789": (0.272, 0.467, 0.39, 0.026, True),
+        "B78X": (0.272, 0.467, 0.39, 0.026, True),
+        "A223": (0.279, 0.406, 0.37, 0.024, False),  # A220 panoramic 11.0" x 16.0"
+        "B748": (0.273, 0.388, 0.38, 0.025, False),  # 747-8i modernized 10.76" x 15.3"
+        "E190": (0.275, 0.375, 0.36, 0.023, False),  # E-Jet generous ~11" x 15"
+        "B77W": (0.254, 0.381, 0.37, 0.024, False),  # 777 Signature Interior 10.0" x 15.0"
+        "C919": (0.250, 0.380, 0.34, 0.023, False),  # C919 modern tall rounded-rect
+        "A388": (0.245, 0.345, 0.42, 0.030, False),  # A380 deep composite wall recess 9.6" x 13.6"
+        "A359": (0.241, 0.343, 0.43, 0.025, False),  # A350 XWB 9.5" x 13.5"
+        "A35K": (0.241, 0.343, 0.43, 0.025, False),
+        "AT72": (0.250, 0.350, 0.38, 0.022, False),  # ATR 72-600 25 x 35 cm
+        "A339": (0.229, 0.312, 0.45, 0.022, False),  # Airbus classic 9.0" x 12.3"
+        "A333": (0.229, 0.312, 0.45, 0.022, False),
+        "A332": (0.229, 0.312, 0.45, 0.022, False),
+        "A346": (0.229, 0.312, 0.45, 0.022, False),
+        "A321": (0.229, 0.312, 0.45, 0.022, False),
+        "A320": (0.229, 0.312, 0.45, 0.022, False),
+        "A319": (0.229, 0.312, 0.45, 0.022, False),
+        "B744": (0.235, 0.325, 0.43, 0.023, False),  # 747-400 classic 9.25" x 12.8"
+        "B738": (0.229, 0.318, 0.42, 0.022, False),  # 737 classic/NG 9.0" x 12.5"
+        "B739": (0.229, 0.318, 0.42, 0.022, False),
+        "B752": (0.229, 0.318, 0.42, 0.022, False),
+        "B763": (0.229, 0.318, 0.42, 0.022, False),
+        "CRJ9": (0.228, 0.280, 0.36, 0.020, False),  # CRJ900 compact 9.0" x 11.0"
+    }
+    w_m, h_m, cr_frac, bz_m, is_electrochromic = CABIN_WINDOW_SPECS.get(
+        code, (0.235, 0.325, 0.42, 0.023, False)
+    )
+    # 3-layer 3D architectural window geometry scaled 1:1 from real-world centimeters!
+    w_hw   = (0.5 * w_m) * u_per_m
+    w_hh   = (0.5 * h_m) * u_per_m
+    w_cr   = (w_m * cr_frac) * u_per_m
+    seal_w = (0.016 if code == "A388" else 0.012) * u_per_m
+    bz_w   = bz_m * u_per_m
 
     unit_glass = _rounded_stadium_loop(w_hw, w_hh, w_cr, n_corner=5)                                             # 20-seg glass pane
     unit_seal  = _rounded_stadium_loop(w_hw + seal_w, w_hh + seal_w, w_cr + seal_w * 0.85, n_corner=5)           # 20-seg rubber seal lip
@@ -499,7 +530,10 @@ def build_3d_sculpted_windows_and_doors(code, entry, prim_norm, prim_fns, fus_ra
         if not ok:
             continue
         emit_conformal_ring(MAT_DARK_SEAL, s_val, cz, cy, unit_glass, unit_seal, 0.00066, 0.00122, tilt_out=-0.42)
-        if shade_hash == 0:
+        if is_electrochromic:
+            # Dreamliner 787 uses electronic dimmable smart-glass — NO physical white pull shades!
+            emit_conformal_fan(MAT_WINDOW_GLASS, s_val, cz, cy, unit_glass, 0.00066)
+        elif shade_hash == 0:
             # Closed 3D ivory window shade behind clearcoat glass!
             emit_conformal_fan(MAT_WINDOW_SHADE, s_val, cz, cy, unit_glass, 0.00068)
         else:

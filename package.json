@@ -1,6 +1,6 @@
 {
   "name": "liveryatlas",
-  "version": "9.0.0",
+  "version": "9.2.0",
   "description": "Open-source interactive 3D commercial aircraft & global airline livery atlas with FCOM acoustics, articulated high-lift surfaces, and live ICAO METAR volumetric weather.",
   "license": "GPL-2.0-or-later",
   "repository": {

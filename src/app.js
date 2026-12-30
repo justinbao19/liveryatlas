@@ -572,7 +572,7 @@ async function loadAirframePBRMaps(code) {
 function loadAirframeGLB(code) {
   if (glbCache.has(code)) return glbCache.get(code);
   const af = state.airframeMap.get(code);
-  const ver = encodeURIComponent(state.catalog?.version || "9.0.0");
+  const ver = encodeURIComponent(state.catalog?.version || "9.2.0");
   const url = `${af.glbPath}?v=${ver}`;
   const p = new Promise((resolve, reject) => {
     gltfLoader.load(url, (gltf) => resolve(gltf.scene), undefined, reject);
@@ -3441,7 +3441,7 @@ async function boot() {
   initCockpitControls();
   initMetarConsoleControls();
 
-  const res = await fetch("./assets/catalog.json?v=9.0.0");
+  const res = await fetch("./assets/catalog.json?v=9.2.0");
   const catalog = await res.json();
   state.catalog = catalog;
 
