@@ -1,0 +1,11 @@
+# Exclude offline Python build pipeline, dev scripts & build manifests from Vercel edge output
+pipeline/
+docs/
+assets/uv_manifest.json
+preview.sh
+README.md
+LICENSE
+package.json
+.gitignore
+.playwright-cli/
+output/

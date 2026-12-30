@@ -1,0 +1,9 @@
+# Python & tooling caches
+__pycache__/
+*.pyc
+.DS_Store
+.playwright-cli/
+output/
+.vercel/
+pipeline/raw/
+pipeline/cache/

@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("color-scheme") ?? "light dark";
+    } catch (_) {}
+  </script>
+  <title>LiveryAtlas · Open-Source 3D Aircraft &amp; Global Airline Livery Atlas</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%231D5741'%3E%3Ccircle cx='12' cy='12' r='11'/%3E%3Cpath d='M16 14l-1.5-5 2.5-2.5c.8-.8 1-1.8.6-2.2-.4-.4-1.4-.2-2.2.6L13 7.5 8 6l-1 1 3.5 2.5-1.5 2H7l-.7.7 2 1.3 1.3 2 .7-.7v-1.8l2-1.5 2.5 3.5 1-1z' fill='white'/%3E%3C/svg%3E">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./assets/vendor/three/three.module.js"
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="./src/styles.css?v=8.0.3">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Aurora Glass Header -->
+    <header class="topbar">
+      <div class="brand-lockup">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>
+          </svg>
+        </span>
+        <div>
+          <div class="brand-title">LiveryAtlas</div>
+          <div class="brand-sub">25 款精雕多节点可动 3D 机型 · 130 家全球航司涂装图鉴 · FCOM 声学与 METAR 实时气象</div>
+        </div>
+      </div>
+
+      <!-- Gliding Segmented View Mode Switcher (3D Studio vs Tiled Gallery vs Special Liveries) -->
+      <nav class="segmented-control" id="mainModeNav" aria-label="视图模式切换">
+        <span class="segmented-pill" id="mainModePill" aria-hidden="true"></span>
+        <button type="button" class="seg-btn is-active" data-view="studio">
+          <span>3D 航司机库</span>
+        </button>
+        <button type="button" class="seg-btn" data-view="tiled">
+          <span>全量平铺图鉴</span>
+          <em class="seg-count" id="countAllBadge">192</em>
+        </button>
+        <button type="button" class="seg-btn" data-view="special">
+          <span>特殊与复古彩绘</span>
+          <em class="seg-count" id="countSpecialBadge">18</em>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="license-pill" title="复用 FlightGear 精雕三维气动网格与原厂 UV 底图打底，白模几何与涂装层完全解耦，便于后续自研复刻替换">
+          <span class="dot"></span>
+          <span>开源精雕网格基底 · 白模解耦</span>
+        </div>
+        <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="切换深浅色外观" title="切换深浅色外观">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- WORKSPACE 1: Interactive 3D Hangar Studio (Switch by Airline or Airframe) -->
+    <main class="studio-workspace" id="studioWorkspace" data-state="open">
+      <!-- Left Rail: Airline (with Official Logo) / Airframe Direct Switcher -->
+      <aside class="sidebar-rail" aria-label="航司与机型导航">
+        <div class="rail-header">
+          <div class="segmented-control compact" id="pivotModeNav">
+            <span class="segmented-pill" id="pivotModePill" aria-hidden="true"></span>
+            <button type="button" class="seg-btn is-active" data-pivot="airline" id="pivotAirlineBtn">按航司直切 (104)</button>
+            <button type="button" class="seg-btn" data-pivot="airframe" id="pivotAirframeBtn">按机型直切 (25)</button>
+          </div>
+          <label class="search-box">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" id="railSearchInput" placeholder="搜索 130 家中外航司、IATA/ICAO、机型..." autocomplete="off">
+          </label>
+          <div class="rail-region-chips" id="railRegionBar" role="group" aria-label="航司区域快筛">
+            <button type="button" class="region-mini-chip is-active" data-rgn="ALL">全部</button>
+            <button type="button" class="region-mini-chip" data-rgn="中国大陆">中国大陆</button>
+            <button type="button" class="region-mini-chip" data-rgn="港澳台">港澳台</button>
+            <button type="button" class="region-mini-chip" data-rgn="亚太">日韩亚太</button>
+            <button type="button" class="region-mini-chip" data-rgn="中东与非洲">中东非</button>
+            <button type="button" class="region-mini-chip" data-rgn="欧洲">欧洲</button>
+            <button type="button" class="region-mini-chip" data-rgn="北美与拉美">美洲</button>
+          </div>
+        </div>
+        <div class="rail-list" id="railList" role="listbox" aria-label="目录列表"></div>
+      </aside>
+
+      <!-- Center: Live 3D PBR WebGL Viewport + Fleet Strip -->
+      <section class="stage-column">
+        <div class="viewport-card">
+          <canvas id="threeCanvas"></canvas>
+
+          <!-- Top-Left Aircraft Telemetry HUD -->
+          <div class="hud-top-left">
+            <div class="hud-badges">
+              <span class="hud-badge accent" id="hudKindBadge">标准机队</span>
+              <span class="hud-badge mono" id="hudRegBadge">B-919A</span>
+            </div>
+            <h1 class="hud-title" id="hudTitle">中国东方航空 · COMAC C919-100ER</h1>
+            <p class="hud-subtitle" id="hudSubtitle">2× CFM LEAP-1C · 翼展 35.8m · 巡航 M 0.78</p>
+          </div>
+
+          <!-- Top-Right Lighting, METAR Weather, Open-Source Audio & White-Model QA Switcher -->
+          <div class="hud-top-right">
+            <div class="glass-pill-bar" id="atmoBar" role="group" aria-label="大气光照、METAR气象与音效控制">
+              <button type="button" class="glass-icon-btn is-active" data-atmo="golden" title="霞光散云 (RJTT FEW020 SCT050)">霞光</button>
+              <button type="button" class="glass-icon-btn" data-atmo="day" title="平流层碧空 (VHHH CAVOK)">晴空</button>
+              <button type="button" class="glass-icon-btn" data-atmo="night" title="星夜微云 (WSSS FEW022)">夜航</button>
+              <button type="button" class="glass-icon-btn" data-atmo="clay" title="原厂去标白模检视">白模</button>
+              <button type="button" class="glass-icon-btn" id="wireframeToggleBtn" title="叠加三维网格线框">线框</button>
+              <button type="button" class="glass-icon-btn metar-pill-btn" id="metarDrawerToggleBtn" aria-expanded="false" aria-controls="metarWeatherDrawer" title="展开 ICAO METAR 真实航空气象与云层光影控制台">
+                <span class="metar-live-dot" id="metarHudDot"></span>
+                <span id="metarHudShort">METAR 气象</span>
+              </button>
+              <button type="button" class="glass-icon-btn audio-pill-btn" id="audioMasterToggleBtn" aria-pressed="false" title="开启/静音 28 轨开源真机引擎、APU、起落架、襟翼与雷雨声学模拟">
+                <span class="audio-eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span id="audioBtnLabel">音效 OFF</span>
+              </button>
+              <button type="button" class="glass-icon-btn is-active" id="cockpitDrawerToggleBtn" title="展开/收拢真实客机驾驶舱灯光、推进、起落架与襟翼/扰流板控制面板">驾驶舱面板</button>
+            </div>
+          </div>
+
+          <!-- Bidirectional Liquid-Glass ICAO METAR Real-Time Weather & Atmospheric Console -->
+          <section class="metar-console-drawer" id="metarWeatherDrawer" role="region" aria-label="ICAO METAR 真实气象与光影控制台" data-state="closing" hidden>
+            <div class="metar-drawer-hdr">
+              <div class="metar-hdr-left">
+                <span class="metar-cat-badge" id="metarCatBadge" data-cat="VFR">VFR</span>
+                <div>
+                  <div class="metar-drawer-title">METAR 真实航空气象与体积云光影台</div>
+                  <div class="metar-drawer-sub" id="metarSummaryText">少云晴朗 (FEW) ｜ 风 210°/10kt ｜ 能见度 ≥10km</div>
+                </div>
+              </div>
+              <button type="button" class="metar-close-btn" id="closeMetarDrawerBtn" aria-label="收起 METAR 气象控制台">×</button>
+            </div>
+
+            <div class="metar-presets-grid" id="metarPresetGrid" role="group" aria-label="典型机场 METAR 预设"></div>
+
+            <form class="metar-input-row" id="metarInputForm">
+              <label for="metarRawInput" class="sr-only">输入或粘贴真实 ICAO METAR 报文</label>
+              <input type="text" id="metarRawInput" class="metar-raw-input" spellcheck="false" autocomplete="off" value="RJTT 300830Z 21010KT 9999 FEW020 SCT050 20/13 Q1016">
+              <button type="submit" class="metar-apply-btn">解析应用</button>
+            </form>
+
+            <div class="metar-decoded-strip">
+              <div class="metar-cell"><span class="mc-lbl">风向 / 阵风</span><strong class="mc-val" id="mcWind">210° / 10KT</strong></div>
+              <div class="metar-cell"><span class="mc-lbl">水平能见度</span><strong class="mc-val" id="mcVis">≥ 10 km</strong></div>
+              <div class="metar-cell"><span class="mc-lbl">云层分布 (Oktas)</span><strong class="mc-val" id="mcClouds">FEW020 · SCT050</strong></div>
+              <div class="metar-cell"><span class="mc-lbl">温度露点 / QNH</span><strong class="mc-val" id="mcQnh">20°/13° · Q1016</strong></div>
+            </div>
+
+            <div class="metar-sliders-grid">
+              <div class="metar-slider-item">
+                <div class="ms-hdr">
+                  <label for="solarElevSlider">太阳高度角 (昼夜晨昏光影)</label>
+                  <output id="solarElevVal" for="solarElevSlider">+5.5°</output>
+                </div>
+                <input type="range" id="solarElevSlider" class="agy-range" min="-14" max="62" step="0.5" value="5.5">
+              </div>
+              <div class="metar-slider-item">
+                <div class="ms-hdr">
+                  <label for="cloudScaleSlider">云层覆盖与厚度增益</label>
+                  <output id="cloudScaleVal" for="cloudScaleSlider">100%</output>
+                </div>
+                <input type="range" id="cloudScaleSlider" class="agy-range" min="0" max="1.5" step="0.05" value="1">
+              </div>
+            </div>
+          </section>
+
+          <!-- Bottom-Left Camera Angle Quick Presets -->
+          <div class="hud-bottom-left" id="camHudWrap">
+            <div class="glass-pill-bar" id="camPresetBar" role="group" aria-label="机位视角预设">
+              <button type="button" class="glass-icon-btn is-active" data-cam="hero">3/4 巡航</button>
+              <button type="button" class="glass-icon-btn" data-cam="front">机头正视</button>
+              <button type="button" class="glass-icon-btn" data-cam="profile">正侧剖面</button>
+              <button type="button" class="glass-icon-btn" data-cam="wing">襟翼与扰流板</button>
+              <button type="button" class="glass-icon-btn" data-cam="tail">垂尾特写</button>
+              <button type="button" class="glass-icon-btn" data-cam="wingtip">翼尖与航灯</button>
+              <button type="button" class="glass-icon-btn" data-cam="engine">着陆灯与涡扇</button>
+              <button type="button" class="glass-icon-btn" data-cam="gear">起落架检视</button>
+              <button type="button" class="glass-icon-btn" data-cam="top">机背俯视</button>
+            </div>
+          </div>
+
+          <!-- Bottom-Right Mesh & Systems Counter -->
+          <div class="hud-bottom-right" id="statsHudWrap">
+            <span id="hudMeshStats">7,832 TRIS · SCULPTED UV · A359</span>
+          </div>
+
+          <!-- Authentic Airliner Overhead & Center Pedestal Flight Deck Systems Control Panel -->
+          <div class="cockpit-overhead" id="cockpitOverheadPanel" role="toolbar" data-state="open" aria-label="飞机机舱灯光、APU、引擎、起落架与高升力襟翼扰流板控制面板">
+            <span class="ckpt-screw tl" aria-hidden="true"></span>
+            <span class="ckpt-screw tr" aria-hidden="true"></span>
+            <span class="ckpt-screw bl" aria-hidden="true"></span>
+            <span class="ckpt-screw br" aria-hidden="true"></span>
+
+            <!-- Upper Deck: EXT & INT LT | APU | ENG 1/2 FCOM EICAS | LDG GEAR -->
+            <div class="ckpt-deck-row">
+              <!-- Group 1: EXT LT & INT LT (7 Independent Metallic Toggle Switches) -->
+              <div class="ckpt-module">
+                <div class="ckpt-legend-bar"><span>EXT &amp; INT LT</span></div>
+                <div class="ckpt-toggles-row">
+                  <button type="button" class="ckpt-toggle is-on" data-lt="strobe" aria-pressed="true" title="翼尖与尾锥高能白色频闪灯 (STROBE)">
+                    <span class="ckpt-lbl">STROBE</span>
+                    <span class="ckpt-socket"><span class="ckpt-bat"></span></span>
+                    <span class="ckpt-pos-lbl">ON / OFF</span>
+                  </button>
+                  <button type="button" class="ckpt-toggle is-on" data-lt="beacon" aria-pressed="true" title="机身顶部机背 + 机腹上下红色防撞信标灯 (BEACON)">
+                    <span class="ckpt-lbl">BEACON</span>
+                    <span class="ckpt-socket"><span class="ckpt-bat"></span></span>
+                    <span class="ckpt-pos-lbl">ON / OFF</span>
+                  </button>
+                  <button type="button" class="ckpt-toggle" data-lt="wing" aria-pressed="false" title="前机身外照机翼前缘与短舱巡检灯 (WING)">
+                    <span class="ckpt-lbl">WING</span>
+                    <span class="ckpt-socket"><span class="ckpt-bat"></span></span>
+                    <span class="ckpt-pos-lbl">ON / OFF</span>
+                  </button>
+                  <button type="button" class="ckpt-toggle is-on" data-lt="navLogo" aria-pressed="true" title="左红右绿尾白航行灯 + 垂直尾翼泛光照明灯 (NAV &amp; LOGO)">
+                    <span class="ckpt-lbl">NAV &amp; LOGO</span>
+                    <span class="ckpt-socket"><span class="ckpt-bat"></span></span>
+                    <span class="ckpt-pos-lbl">ON / OFF</span>
+                  </button>
+                  <button type="button" class="ckpt-toggle is-on" data-lt="landing" aria-pressed="true" title="左右机翼根部前缘缝翼 (Slat) 高强着陆大灯 (LAND)">
+                    <span class="ckpt-lbl">LAND</span>
+                    <span class="ckpt-socket"><span class="ckpt-bat"></span></span>
+                    <span class="ckpt-pos-lbl">ON / RETR</span>
+                  </button>
+                  <button type="button" class="ckpt-toggle" data-lt="nose" aria-pressed="false" title="前起落架滑行与起飞大灯 (NOSE / TAXI)">
+                    <span class="ckpt-lbl">NOSE</span>
+                    <span class="ckpt-socket"><span class="ckpt-bat"></span></span>
+                    <span class="ckpt-pos-lbl">T.O / OFF</span>
+                  </button>
+                  <button type="button" class="ckpt-toggle is-on" data-lt="cabin" aria-pressed="true" title="客舱舷窗内部暖光照明 (CABIN)">
+                    <span class="ckpt-lbl">CABIN</span>
+                    <span class="ckpt-socket"><span class="ckpt-bat"></span></span>
+                    <span class="ckpt-pos-lbl">ON / OFF</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="ckpt-divider" aria-hidden="true"></div>
+
+              <!-- Group 2: APU (Illuminated Korry Pushbutton Switch + Real FCOM Timing) -->
+              <div class="ckpt-module">
+                <div class="ckpt-legend-bar"><span>APU</span></div>
+                <div class="ckpt-korry-row">
+                  <button type="button" class="ckpt-korry" id="apuMasterBtn" data-mode="off" aria-pressed="false" title="辅助动力装置真实 FCOM 启动周期 (FLAP OPEN → IGN → ACCEL → AVAIL)">
+                    <span class="ckpt-lbl">MASTER SW</span>
+                    <span class="korry-housing">
+                      <span class="korry-top" id="apuTopLegend">AVAIL</span>
+                      <span class="korry-bot" id="apuBotLegend">OFF</span>
+                    </span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="ckpt-divider" aria-hidden="true"></div>
+
+              <!-- Group 3: ENG START & MASTER (FCOM Multi-Spool Timing + Thrust & Time-Scale Pushbuttons) -->
+              <div class="ckpt-module">
+                <div class="ckpt-legend-bar"><span>ENG MASTER · FCOM FADEC</span></div>
+                <div class="ckpt-eng-row">
+                  <button type="button" class="ckpt-korry" id="eng1MasterBtn" data-mode="run" aria-pressed="true" title="左翼发动机 FCOM 真实时序启动与停车开关 (ENG 1 MASTER)">
+                    <span class="ckpt-lbl">ENG 1</span>
+                    <span class="korry-housing">
+                      <span class="korry-top" id="eng1TopLegend">RUN</span>
+                      <span class="korry-bot" id="eng1BotLegend">ON</span>
+                    </span>
+                  </button>
+                  <div class="ckpt-eicas-screen wide" aria-live="off" title="实时 N1 / N2 / EGT 与 FCOM 真实启动计时状态">
+                    <div class="eicas-hdr" id="eicasPhaseHdr">EICAS · N1 / EGT</div>
+                    <div class="eicas-vals">
+                      <span id="eicasN1Left">86.4%</span>
+                      <span class="eicas-sep">|</span>
+                      <span id="eicasN1Right">86.4%</span>
+                    </div>
+                    <div class="eicas-sub" id="eicasCoreDetail">N2 91% · 540°C</div>
+                    <div class="eicas-sub" id="eicasApuStatus">APU OFF</div>
+                  </div>
+                  <button type="button" class="ckpt-korry" id="eng2MasterBtn" data-mode="run" aria-pressed="true" title="右翼发动机 FCOM 真实时序启动与停车开关 (ENG 2 MASTER)">
+                    <span class="ckpt-lbl">ENG 2</span>
+                    <span class="korry-housing">
+                      <span class="korry-top" id="eng2TopLegend">RUN</span>
+                      <span class="korry-bot" id="eng2BotLegend">ON</span>
+                    </span>
+                  </button>
+                  <div class="ckpt-mini-stack">
+                    <button type="button" class="ckpt-mini-btn is-active" id="thrustModeBtn" title="切换地面慢车 (GROUND IDLE ~20% N1) 与巡航/起飞推力 (CRZ/T.O ~86% N1)">CRZ 推力</button>
+                    <button type="button" class="ckpt-mini-btn" id="timeScaleBtn" title="默认 1× FCOM 1:1 真实物理启动秒数；点击可切换 4× 快速检视">1× 真实时序</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ckpt-divider" aria-hidden="true"></div>
+
+              <!-- Group 4: LDG GEAR (3-Green Annunciator Triangles + FCOM Timed Hydraulic Gear Lever) -->
+              <div class="ckpt-module">
+                <div class="ckpt-legend-bar"><span id="gearLegendSpan">LDG GEAR</span></div>
+                <div class="ckpt-gear-wrap">
+                  <div class="gear-annunciators" id="gearAnnunciators" data-gear="up" title="三点式起落架锁定指示灯 (3 GREEN = 放下锁定, UNLK = 真实 FCOM 液压收放中)">
+                    <span class="gear-tri" data-leg="L"><i>▲</i><small>L</small></span>
+                    <span class="gear-tri" data-leg="N"><i>▲</i><small>N</small></span>
+                    <span class="gear-tri" data-leg="R"><i>▲</i><small>R</small></span>
+                  </div>
+                  <button type="button" class="ckpt-gear-lever" id="gearLeverBtn" data-pos="up" aria-pressed="false" aria-label="LDG GEAR UP / DN 起落架收放手柄" title="按机型真实 FCOM 秒数液压收放起落架并触发机械落锁音效">
+                    <span class="gear-track">
+                      <span class="gear-pos-tag top">UP</span>
+                      <span class="gear-pos-tag bot">DN</span>
+                      <span class="gear-wheel-knob"></span>
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Lower Pedestal Deck: Aircraft-Specific FCOM FLAPS/SLATS Detents | SPEEDBRAKE SPOILERS | AUDIO VOL -->
+            <div class="ckpt-pedestal-row">
+              <div class="ped-group flaps-group">
+                <div class="ped-hdr">
+                  <span class="ped-title">FLAPS &amp; SLATS (FCOM 档位)</span>
+                  <span class="ped-readout" id="highLiftReadout">SLAT 0° · FLAP 0° · CRUISE</span>
+                </div>
+                <div class="detent-rail" id="flapDetentRail" role="radiogroup" aria-label="机型专属襟翼缝翼档位"></div>
+              </div>
+
+              <div class="ckpt-divider" aria-hidden="true"></div>
+
+              <div class="ped-group spoilers-group">
+                <div class="ped-hdr">
+                  <span class="ped-title">SPEEDBRAKE / SPOILERS</span>
+                  <span class="ped-readout" id="spoilerReadout">RET · 0°</span>
+                </div>
+                <div class="detent-rail compact" id="spoilerDetentRail" role="radiogroup" aria-label="减速板与地面扰流板档位">
+                  <button type="button" class="detent-btn is-active" data-sp="ret">RET</button>
+                  <button type="button" class="detent-btn" data-sp="half">1/2</button>
+                  <button type="button" class="detent-btn" data-sp="flt">FLT</button>
+                  <button type="button" class="detent-btn" data-sp="gnd">GND</button>
+                </div>
+              </div>
+
+              <div class="ckpt-divider" aria-hidden="true"></div>
+
+              <div class="ped-group audio-group">
+                <div class="ped-hdr">
+                  <label class="ped-title" for="cockpitVolSlider">CABIN / EXT AUDIO</label>
+                  <output class="ped-readout" id="cockpitVolReadout" for="cockpitVolSlider">76%</output>
+                </div>
+                <div class="ckpt-audio-ctrl">
+                  <button type="button" class="ckpt-mini-btn" id="ckptAudioArmBtn">开启真机音效</button>
+                  <input type="range" id="cockpitVolSlider" class="agy-range ckpt-range" min="0" max="100" step="1" value="76">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Immediate Fleet & Special Livery Selector Strip -->
+        <div class="fleet-strip-card">
+          <div class="fleet-strip-header">
+            <div>
+              <h2 class="strip-title" id="stripHeading">该航司现役机队与特殊彩绘</h2>
+              <p class="strip-desc" id="stripSubheading">点击任意机型或特殊彩绘徽章立即在 3D 舞台切换展示</p>
+            </div>
+            <button type="button" class="ghost-link-btn" id="jumpToTiledBtn">
+              <span>在平铺矩阵中查看全部</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+          <div class="variant-chip-row" id="variantChipRow"></div>
+        </div>
+      </section>
+
+      <!-- Right Inspector: Engineering Specs, Livery Story & Commercial Asset Exports -->
+      <aside class="inspector-panel" aria-label="机型参数与资产导出">
+        <div class="inspector-section">
+          <div class="airline-hero-row">
+            <div class="emblem-preview-box" id="inspectorLogoBox">
+              <img id="inspectorLogoImg" alt="航司官方徽标" class="inspector-logo-img">
+            </div>
+            <div class="inspector-hero-meta">
+              <div class="inspector-kicker" id="inspAirlineCode">MU · CES · SkyTeam</div>
+              <div class="inspector-airline-name" id="inspAirlineName">中国东方航空</div>
+              <div class="inspector-hub" id="inspHub">主基地 PVG / SHA</div>
+            </div>
+          </div>
+          <div class="inspector-wordmark-strip" id="inspWordmarkStrip" hidden>
+            <img id="inspWordmarkImg" alt="航司矢量标准字" class="inspector-wordmark-img">
+          </div>
+          <p class="inspector-story" id="inspStory"></p>
+        </div>
+
+        <div class="hairline"></div>
+
+        <div class="inspector-section">
+          <div class="section-label">气动与工程参数（ACAP 标准比例）</div>
+          <div class="metrics-grid">
+            <div class="metric-tile">
+              <span class="m-val" id="mLength">38.9 m</span>
+              <span class="m-lbl">机身全长</span>
+            </div>
+            <div class="metric-tile">
+              <span class="m-val" id="mSpan">35.8 m</span>
+              <span class="m-lbl">翼展宽度</span>
+            </div>
+            <div class="metric-tile">
+              <span class="m-val" id="mMach">M 0.78</span>
+              <span class="m-lbl">巡航马赫</span>
+            </div>
+            <div class="metric-tile">
+              <span class="m-val" id="mRange">5,555 km</span>
+              <span class="m-lbl">满载航程</span>
+            </div>
+          </div>
+          <dl class="spec-list">
+            <div><dt>动力装置</dt><dd id="specEngines">2× CFM LEAP-1C</dd></div>
+            <div><dt>三维拓扑</dt><dd id="specTopology">11,941 顶点 · 20,284 三角面</dd></div>
+            <div><dt>贴图来源</dt><dd id="specTexOrigin">原厂真机 UV 涂装</dd></div>
+            <div><dt>网格基底</dt><dd class="ok-text" id="specMeshOrigin">FlightGear 精雕白模</dd></div>
+          </dl>
+        </div>
+
+        <div class="hairline"></div>
+
+        <div class="inspector-section export-actions">
+          <div class="section-label">独立资产检视与导出</div>
+          <button type="button" class="action-btn primary" id="openUvDialogBtn">
+            <span>检视真机 UV 展开贴图 (Paintkit)</span>
+          </button>
+          <div class="action-row-2">
+            <button type="button" class="action-btn" id="exportPngBtn">导出 UV 贴图 PNG</button>
+            <button type="button" class="action-btn" id="downloadGlbBtn">下载 .GLB 模型</button>
+          </div>
+          <a class="action-btn subtle" href="https://github.com/justinbao19/liveryatlas" target="_blank" rel="noopener noreferrer" style="text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;">
+            查看 GitHub 开源仓库与资产协议 ↗
+          </a>
+        </div>
+      </aside>
+    </main>
+
+    <!-- WORKSPACE 2: Tiled Matrix Gallery ("平铺入口" for All 162 Standard, Special & White-Model Variants) -->
+    <section class="tiled-workspace" id="tiledWorkspace" data-state="closed" hidden>
+      <div class="tiled-toolbar">
+        <div class="filter-group">
+          <label class="search-box wide">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" id="tileSearchInput" placeholder="搜索全部 500+ 款真机涂装（如 C919、深航、港龙、海龟、熊猫、进博、HL8515...）" autocomplete="off">
+          </label>
+
+          <select id="regionFilter" aria-label="按区域筛选">
+            <option value="ALL">全部区域 / 103 家航司</option>
+            <option value="中国大陆">中国大陆航司 (16)</option>
+            <option value="港澳台">港澳台航司 (8)</option>
+            <option value="亚太">日韩与亚太航司 (24)</option>
+            <option value="中东与非洲">中东与非洲航司 (14)</option>
+            <option value="欧洲">欧洲航司 (27)</option>
+            <option value="北美与拉美">北美与拉美航司 (14)</option>
+            <option value="工程白模">开源精雕去标白模 (25)</option>
+          </select>
+
+          <select id="mfrFilter" aria-label="按制造商筛选">
+            <option value="ALL">全部制造商 (25 机型)</option>
+            <option value="Airbus">Airbus 空客 (11)</option>
+            <option value="Boeing">Boeing 波音 (10)</option>
+            <option value="COMAC">COMAC 中国商飞 (1)</option>
+            <option value="Embraer">Embraer 巴航工业 (1)</option>
+            <option value="Bombardier">Bombardier 庞巴迪 (1)</option>
+            <option value="ATR">ATR 支线涡桨 (1)</option>
+          </select>
+
+          <select id="airframeFilter" aria-label="按具体机型筛选">
+            <option value="ALL">全部具体机型</option>
+          </select>
+        </div>
+
+        <div class="tiled-summary" id="tiledSummaryText">正在展示 192 款机型涂装</div>
+      </div>
+
+      <div class="tiled-grid" id="tiledGrid"></div>
+    </section>
+  </div>
+
+  <!-- Native Modal <dialog closedby="any"> for 2048x2048 UV Atlas & PBR Map Inspection -->
+  <dialog id="uvInspectorDialog" closedby="any" aria-labelledby="uvDialogTitle">
+    <div class="dialog-sheet">
+      <header class="dialog-header">
+        <div>
+          <span class="hud-badge accent" id="uvDialogBadge">2048×2048 UV ATLAS</span>
+          <h1 id="uvDialogTitle" class="dialog-title">UV 展开贴图与四通道 PBR 检视</h1>
+        </div>
+        <button type="button" class="icon-btn" id="closeUvDialogBtn" aria-label="关闭弹窗">✕</button>
+      </header>
+
+      <div class="uv-preview-layout">
+        <div class="uv-canvas-wrap">
+          <canvas id="uvSheetPreviewCanvas" width="1024" height="1024"></canvas>
+        </div>
+        <div class="uv-legend">
+          <p class="uv-desc" id="uvDialogDesc">
+            基于开源精雕三维真机 UV 展开规范（Paintkit）：三维网格（.glb）与二维涂装贴图完全解耦，原厂舷窗、驾驶舱风挡、舱门铆钉与涡扇叶片均保留在贴图结构层中，并保留来源出处标注（GPL-2.0+）。
+          </p>
+          <ul class="uv-island-list" id="uvIslandList"></ul>
+          <div class="dialog-footer-btns">
+            <button type="button" class="action-btn primary" id="dialogDownloadPngBtn">下载完整 UV 涂装贴图 (.PNG)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Bidirectional Toast Feedback -->
+  <div class="toast-host" id="toastHost" aria-live="polite"></div>
+
+  <script type="module" src="./src/app.js?v=8.0.3"></script>
+</body>
+</html>

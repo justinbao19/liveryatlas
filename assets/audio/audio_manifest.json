@@ -1,0 +1,175 @@
+{
+  "license": "GPL-2.0-or-later (FlightGear fgdata/Sounds Official Open-Source Aviation Audio)",
+  "totalStems": 28,
+  "totalSizeKB": 7114.4,
+  "stems": {
+    "starter_start.wav": {
+      "file": "assets/audio/starter_start.wav",
+      "durationSec": 11.693,
+      "sizeKB": 507.6,
+      "source": "https://gitlab.com/flightgear/fgdata/-/raw/next/Sounds/starter_start.wav"
+    },
+    "starter_loop.wav": {
+      "file": "assets/audio/starter_loop.wav",
+      "durationSec": 2.634,
+      "sizeKB": 117.5,
+      "source": "https://gitlab.com/flightgear/fgdata/-/raw/next/Sounds/starter_loop.wav"
+    },
+    "starter_stop.wav": {
+      "file": "assets/audio/starter_stop.wav",
+      "durationSec": 12.258,
+      "sizeKB": 531.9,
+      "source": "https://gitlab.com/flightgear/fgdata/-/raw/next/Sounds/starter_stop.wav"
+    },
+    "turbine_start.wav": {
+      "file": "assets/audio/turbine_start.wav",
+      "durationSec": 13.905,
+      "sizeKB": 602.9,
+      "source": "https://gitlab.com/flightgear/fgdata/-/raw/next/Sounds/turbine_start.wav"
+    },
+    "turbine_loop.wav": {
+      "file": "assets/audio/turbine_loop.wav",
+      "durationSec": 1.929,
+      "sizeKB": 87.1,
+      "source": "https://gitlab.com/flightgear/fgdata/-/raw/next/Sounds/turbine_loop.wav"
+    },
+    "turbine_shutdown.wav": {
+      "file": "assets/audio/turbine_shutdown.wav",
+      "durationSec": 16.167,
+      "sizeKB": 700.3,
+      "source": "https://gitlab.com/flightgear/fgdata/-/raw/next/Sounds/turbine_shutdown.wav"
+    },
+    "whine.wav": {
+      "file": "assets/audio/whine.wav",
+      "durationSec": 4.043,
+      "sizeKB": 178.1,
+      "source": "https://gitlab.com/flightgear/fgdata/-/raw/next/Sounds/whine.wav"
+    },
+    "exhaust_start.wav": {
+      "file": "assets/audio/exhaust_start.wav",
+      "durationSec": 11.56,
+      "sizeKB": 501.8,
+      "source": "https://gitlab.com/flightgear/fgdata/-/raw/next/Sounds/exhaust_start.wav"
+    },
+    "exhaust_loop.wav": {
+      "file": "assets/audio/exhaust_loop.wav",
+      "durationSec": 6.536,
+      "sizeKB": 285.5,
+      "source": "https://gitlab.com/flightgear/fgdata/-/raw/next/Sounds/exhaust_loop.wav"
+    },
+    "exhaust_shutdown.wav": {
+      "file": "assets/audio/exhaust_shutdown.wav",
+      "durationSec": 2.079,
+      "sizeKB": 93.6,
+      "source": "https://gitlab.com/flightgear/fgdata/-/raw/next/Sounds/exhaust_shutdown.wav"
+    },
+    "jet.wav": {
+      "file": "assets/audio/jet.wav",
+      "durationSec": 3.161,
+      "sizeKB": 140.1,
+      "source": "https://gitlab.com/flightgear/fgdata/-/raw/next/Sounds/jet.wav"
+    },
+    "fan.wav": {
+      "file": "assets/audio/fan.wav",
+      "durationSec": 3.0,
+      "sizeKB": 133.2,
+      "source": "https://gitlab.com/flightgear/fgdata/-/raw/next/Sounds/fan.wav"
+    },
+    "turbojet_fan.wav": {
+      "file": "assets/audio/turbojet_fan.wav",
+      "durationSec": 2.827,
+      "sizeKB": 125.7,
+      "source": "https://gitlab.com/flightgear/fgdata/-/raw/next/Sounds/turbojet_fan.wav"
+    },
+    "turboprop1.wav": {
+      "file": "assets/audio/turboprop1.wav",
+      "durationSec": 3.924,
+      "sizeKB": 173.0,
+      "source": "https://gitlab.com/flightgear/fgdata/-/raw/next/Sounds/turboprop1.wav"
+    },
+    "prop.wav": {
+      "file": "assets/audio/prop.wav",
+      "durationSec": 20.402,
+      "sizeKB": 882.6,
+      "source": "https://gitlab.com/flightgear/fgdata/-/raw/next/Sounds/prop.wav"
+    },
+    "blade_vortex.wav": {
+      "file": "assets/audio/blade_vortex.wav",
+      "durationSec": 2.891,
+      "sizeKB": 128.5,
+      "source": "https://gitlab.com/flightgear/fgdata/-/raw/next/Sounds/blade_vortex.wav"
+    },
+    "gear.wav": {
+      "file": "assets/audio/gear.wav",
+      "durationSec": 0.829,
+      "sizeKB": 39.7,
+      "source": "https://gitlab.com/flightgear/fgdata/-/raw/next/Sounds/gear.wav"
+    },
+    "gear-lck.wav": {
+      "file": "assets/audio/gear-lck.wav",
+      "durationSec": 0.546,
+      "sizeKB": 27.5,
+      "source": "https://gitlab.com/flightgear/fgdata/-/raw/next/Sounds/gear-lck.wav"
+    },
+    "door_close.wav": {
+      "file": "assets/audio/door_close.wav",
+      "durationSec": 0.368,
+      "sizeKB": 19.8,
+      "source": "https://gitlab.com/flightgear/fgdata/-/raw/next/Sounds/door_close.wav"
+    },
+    "flaps.wav": {
+      "file": "assets/audio/flaps.wav",
+      "durationSec": 1.059,
+      "sizeKB": 49.6,
+      "source": "https://gitlab.com/flightgear/fgdata/-/raw/next/Sounds/flaps.wav"
+    },
+    "rumble.wav": {
+      "file": "assets/audio/rumble.wav",
+      "durationSec": 3.666,
+      "sizeKB": 161.9,
+      "source": "https://gitlab.com/flightgear/fgdata/-/raw/next/Sounds/rumble.wav"
+    },
+    "avionics-400Hz.wav": {
+      "file": "assets/audio/avionics-400Hz.wav",
+      "durationSec": 5.719,
+      "sizeKB": 250.3,
+      "source": "https://gitlab.com/flightgear/fgdata/-/raw/next/Sounds/avionics-400Hz.wav"
+    },
+    "click.wav": {
+      "file": "assets/audio/click.wav",
+      "durationSec": 0.052,
+      "sizeKB": 6.2,
+      "source": "https://gitlab.com/flightgear/fgdata/-/raw/next/Sounds/click.wav"
+    },
+    "beep.wav": {
+      "file": "assets/audio/beep.wav",
+      "durationSec": 5.0,
+      "sizeKB": 219.3,
+      "source": "https://gitlab.com/flightgear/fgdata/-/raw/next/Sounds/beep.wav"
+    },
+    "rain-windshield.wav": {
+      "file": "assets/audio/rain-windshield.wav",
+      "durationSec": 4.849,
+      "sizeKB": 212.8,
+      "source": "https://gitlab.com/flightgear/fgdata/-/raw/next/Sounds/rain-windshield.wav"
+    },
+    "wind.wav": {
+      "file": "assets/audio/wind.wav",
+      "durationSec": 2.501,
+      "sizeKB": 111.7,
+      "source": "https://gitlab.com/flightgear/fgdata/-/raw/next/Sounds/wind.wav"
+    },
+    "thunder1.wav": {
+      "file": "assets/audio/thunder1.wav",
+      "durationSec": 9.5,
+      "sizeKB": 413.1,
+      "source": "https://gitlab.com/flightgear/fgdata/-/raw/next/Sounds/thunder1.wav"
+    },
+    "thunder2.wav": {
+      "file": "assets/audio/thunder2.wav",
+      "durationSec": 9.5,
+      "sizeKB": 413.1,
+      "source": "https://gitlab.com/flightgear/fgdata/-/raw/next/Sounds/thunder2.wav"
+    }
+  }
+}
