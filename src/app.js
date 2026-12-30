@@ -572,7 +572,7 @@ async function loadAirframePBRMaps(code) {
 function loadAirframeGLB(code) {
   if (glbCache.has(code)) return glbCache.get(code);
   const af = state.airframeMap.get(code);
-  const ver = encodeURIComponent(state.catalog?.version || "8.0.3");
+  const ver = encodeURIComponent(state.catalog?.version || "8.1.1");
   const url = `${af.glbPath}?v=${ver}`;
   const p = new Promise((resolve, reject) => {
     gltfLoader.load(url, (gltf) => resolve(gltf.scene), undefined, reject);
@@ -1186,8 +1186,47 @@ function buildAircraftExteriorLights(parent, af) {
     "rgba(140, 195, 240, 0.04)"
   );
 
-  // 1. Steady Optical Nav Position Lights + Flush Horizontal-Stabilizer Tail Fin Logo Floodlights (NAV & LOGO)
+  // 1. Steady Optical Nav Position Lights + Physical 3D Wingtip/Tail Light Housings & Logo Floodlights
   const navLogoGroup = new THREE.Group();
+  const bezelGeo = new THREE.CylinderGeometry(0.0055, 0.0072, 0.0075, 14);
+  const lensGeo  = new THREE.SphereGeometry(0.0068, 14, 10);
+  const fixtureAluMat = new THREE.MeshPhysicalMaterial({
+    color: 0xCFD6DE, metalness: 0.88, roughness: 0.24, clearcoat: 0.55,
+  });
+  const clearLensMat = new THREE.MeshPhysicalMaterial({
+    color: 0xEAF4FF, metalness: 0.05, roughness: 0.05, clearcoat: 1.0,
+    transparent: true, opacity: 0.48, envMapIntensity: 1.85,
+  });
+  const buildPhysicalLightPod = (pos, emitHex, scaleXYZ = [0.75, 0.72, 1.35], isNav = false) => {
+    const pod = new THREE.Group();
+    pod.position.set(pos[0], pos[1], pos[2]);
+    const bezel = new THREE.Mesh(bezelGeo, fixtureAluMat);
+    bezel.userData.isLightFixture = true;
+    bezel.rotation.x = Math.PI * 0.5;
+    bezel.scale.set(scaleXYZ[0] * 0.96, scaleXYZ[1] * 0.70, scaleXYZ[2] * 0.82);
+    const coreMat = new THREE.MeshPhysicalMaterial({
+      color: emitHex,
+      emissive: new THREE.Color(emitHex),
+      emissiveIntensity: isNav ? 1.4 : 0.08,
+      roughness: 0.16,
+      metalness: 0.1,
+    });
+    const core = new THREE.Mesh(lensGeo, coreMat);
+    core.userData.isLightFixture = true;
+    core.scale.set(scaleXYZ[0] * 0.58, scaleXYZ[1] * 0.58, scaleXYZ[2] * 0.58);
+    const dome = new THREE.Mesh(lensGeo, clearLensMat);
+    dome.userData.isLightFixture = true;
+    dome.scale.set(...scaleXYZ);
+    pod.add(bezel, core, dome);
+    return { pod, coreMat };
+  };
+
+  // Permanent sleek physical 3D nav & strobe teardrop pods (visible even between flashes / when OFF!)
+  const navPodL = buildPhysicalLightPod(L.navPort, 0xFF2818, [0.70, 0.60, 1.28], true);
+  const navPodR = buildPhysicalLightPod(L.navStarboard, 0x16EE6E, [0.70, 0.60, 1.28], true);
+  const navPodT = buildPhysicalLightPod(L.navTail, 0xFFF7E8, [0.64, 0.64, 1.10], true);
+  rigGroup.add(navPodL.pod, navPodR.pod, navPodT.pod);
+
   const navSprites = [
     makeGlowSprite(texNavRed, L.navPort, 0.064, 0.92),
     makeGlowSprite(texNavGrn, L.navStarboard, 0.064, 0.92),
@@ -1242,7 +1281,13 @@ function buildAircraftExteriorLights(parent, af) {
     contrails[sideKey] = contrail;
   });
 
-  // 2. Wingtip & Tailcone White Anti-Collision Xenon Strobes (0% opacity between bursts!)
+  // 2. Wingtip & Tailcone Physical 3D Xenon Strobe Light Assemblies + Bursts (visible even between flashes!)
+  const strobePodL = buildPhysicalLightPod(L.strobePort, 0xF0F8FF, [0.76, 0.66, 1.38], false);
+  const strobePodR = buildPhysicalLightPod(L.strobeStarboard, 0xF0F8FF, [0.76, 0.66, 1.38], false);
+  const strobePodT = buildPhysicalLightPod(L.strobeTail, 0xF0F8FF, [0.68, 0.64, 1.22], false);
+  rigGroup.add(strobePodL.pod, strobePodR.pod, strobePodT.pod);
+  const strobeCoreMats = [strobePodL.coreMat, strobePodR.coreMat, strobePodT.coreMat];
+
   const strobeSprites = [
     makeGlowSprite(texStrobe, L.strobePort, 0.150, 0.0),
     makeGlowSprite(texStrobe, L.strobeStarboard, 0.150, 0.0),
@@ -1310,17 +1355,22 @@ function buildAircraftExteriorLights(parent, af) {
 
   const landProjL = buildForwardProjector(wingLandingGroup, L.landingPort, 0.094, 1.62, 0.165);
   const landProjR = buildForwardProjector(wingLandingGroup, L.landingStarboard, 0.094, 1.62, 0.165);
+  const landBezelL = buildPhysicalLightPod(L.landingPort, 0xFFF5DE, [1.10, 0.85, 0.65], true);
+  const landBezelR = buildPhysicalLightPod(L.landingStarboard, 0xFFF5DE, [1.10, 0.85, 0.65], true);
+  rigGroup.add(landBezelL.pod, landBezelR.pod);
   const landingWashLight = new THREE.PointLight(0xFFF1D0, 0.90, 2.4, 1.8);
   landingWashLight.position.set(0, L.landingPort[1] - 0.03, L.landingPort[2] + 0.36);
   wingLandingGroup.add(landingWashLight);
   rigGroup.add(wingLandingGroup);
 
-  // 5. Nose-Gear Taxi & Takeoff Projector (NOSE — tracks nose gear extension!)
+  // 5. Nose-Gear Strut-Mounted Taxi & Takeoff Projector (NOSE — physically bolted to NoseGear strut!)
   const noseTaxiGroup = new THREE.Group();
-  const noseProj = buildForwardProjector(noseTaxiGroup, L.taxiNose, 0.078, 1.18, 0.125);
+  const noseProj = buildForwardProjector(noseTaxiGroup, [0, 0, 0], 0.078, 1.18, 0.125);
   const noseWashLight = new THREE.PointLight(0xFFF2D6, 0.75, 1.8, 1.8);
-  noseWashLight.position.set(L.taxiNose[0], L.taxiNose[1] - 0.03, L.taxiNose[2] + 0.25);
+  noseWashLight.position.set(0, -0.02, 0.25);
   noseTaxiGroup.add(noseWashLight);
+  // Start hidden unless nose gear is deployed & switched ON
+  noseTaxiGroup.visible = false;
   rigGroup.add(noseTaxiGroup);
 
   // 6. Forward-Fuselage Outward Wing & Engine Ice-Inspection Lights (WING)
@@ -1387,11 +1437,13 @@ function buildAircraftExteriorLights(parent, af) {
     isAirbus: af.manufacturer === "Airbus",
     navLogoGroup,
     navSprites,
+    navCoreMats: [navPodL.coreMat, navPodR.coreMat, navPodT.coreMat],
     tailApexLight,
     logoLights: [logoLightL, logoLightR],
     logoLamps,
     contrails,
     strobeSprites,
+    strobeCoreMats,
     strobeLights: [strobePointL, strobePointR],
     beaconDomeMat,
     beaconDomes: [beaconDomeTop, beaconDomeBot],
@@ -1401,10 +1453,12 @@ function buildAircraftExteriorLights(parent, af) {
     wingLandingGroup,
     landingCones: [landProjL.cone, landProjR.cone],
     landingLamps: [landProjL.lamp, landProjR.lamp],
+    landCoreMats: [landBezelL.coreMat, landBezelR.coreMat],
     landingWashLight,
     noseTaxiGroup,
     noseProj,
     noseWashLight,
+    taxiNoseFallback: L.taxiNose,
     wingInspectGroup,
     wingCones: [wingConeL, wingConeR],
     wingLights: [wingLightL, wingLightR],
@@ -1516,16 +1570,19 @@ function applyHighLiftKinematics() {
     }
   }
 
-  // 2. Leading-Edge Slats (axis.x > 0 -> +deg droops leading edge downward & forward along curved track!)
+  // 2. Leading-Edge Slats — translate FORWARD first along curved roller track before drooping!
+  //    (Prevents the aft slat cove lip from rotating backward into the static wing leading edge!)
   const slatActive = hl.slatDeg > 0.15;
-  const slatRad = THREE.MathUtils.degToRad(hl.slatDeg);
   const slatFrac = hl.maxSlatDeg > 0.1 ? Math.min(1.0, hl.slatDeg / hl.maxSlatDeg) : 0.0;
+  const slatTransFrac = Math.pow(slatFrac, 0.68);
+  const slatRotDeg = hl.slatDeg * Math.pow(slatFrac, 0.28);
+  const slatRad = THREE.MathUtils.degToRad(slatRotDeg);
   for (const item of highLiftNodes.slats) {
     item.node.visible = slatActive;
     if (slatActive) {
       _hlQuat.setFromAxisAngle(item.axis, slatRad);
       item.node.quaternion.copy(_hlQuat);
-      item.node.position.copy(item.origin).addScaledVector(item.slatVec, slatFrac);
+      item.node.position.copy(item.origin).addScaledVector(item.slatVec, slatTransFrac);
     }
   }
 
@@ -1703,11 +1760,14 @@ function updateExteriorLightsFrame(elapsedSec) {
   const strobeP = state.lights.strobe ? rawStrobeP : 0.0;
   const beaconP = state.lights.beacon ? rawBeaconP : 0.0;
 
-  // 1. White Anti-Collision Strobes (STROBE)
+  // 1. White Anti-Collision Strobes (STROBE) — drive both physical xenon arc-tube lens & flash bloom!
   activeLightsRig.strobeSprites.forEach((sp) => {
     sp.material.opacity = strobeP;
     const sc = sp.userData.baseScale * (0.75 + 0.45 * strobeP) * envMult;
     sp.scale.set(sc, sc, 1);
+  });
+  activeLightsRig.strobeCoreMats?.forEach((cm) => {
+    cm.emissiveIntensity = state.lights.strobe ? (0.14 + 3.8 * strobeP) : 0.04;
   });
   activeLightsRig.strobeLights.forEach((pl) => {
     pl.intensity = strobeP * (isNight ? 3.2 : 1.6);
@@ -1733,6 +1793,9 @@ function updateExteriorLightsFrame(elapsedSec) {
 
   // 3. Steady Nav Position Lights & Flush Horizontal-Stabilizer Tail Fin Floodlights (NAV & LOGO)
   activeLightsRig.navLogoGroup.visible = state.lights.navLogo;
+  activeLightsRig.navCoreMats?.forEach((cm) => {
+    cm.emissiveIntensity = state.lights.navLogo ? (isNight ? 1.9 : 1.3) : 0.08;
+  });
   if (state.lights.navLogo) {
     activeLightsRig.navSprites.forEach((sp, i) => {
       sp.material.opacity = i === 2 ? (isNight ? 0.94 : 0.76) : (isNight ? 0.98 : 0.86);
@@ -1754,6 +1817,9 @@ function updateExteriorLightsFrame(elapsedSec) {
 
   // 4. Wing-Root Slat Leading-Edge High-Intensity Landing Projectors (LAND + METAR Fog/Rain Tyndall Scatter!)
   activeLightsRig.wingLandingGroup.visible = state.lights.landing;
+  activeLightsRig.landCoreMats?.forEach((cm) => {
+    cm.emissiveIntensity = state.lights.landing ? (isNight ? 2.8 : 1.8) : 0.06;
+  });
   if (state.lights.landing) {
     const beamOp = Math.min(0.84, (isNight ? 0.50 : (isGolden ? 0.24 : 0.14)) * tyndall);
     activeLightsRig.landingCones.forEach((c) => { c.material.opacity = beamOp; });
@@ -1764,17 +1830,33 @@ function updateExteriorLightsFrame(elapsedSec) {
     activeLightsRig.landingWashLight.intensity = (isNight ? 1.55 : 0.85) * Math.min(1.5, 0.88 + 0.2 * tyndall);
   }
 
-  // 5. Nose-Gear Taxi & Takeoff Light (NOSE — moves down onto extended nose strut!)
-  activeLightsRig.noseTaxiGroup.visible = state.lights.nose;
-  if (state.lights.nose) {
-    const gFactor = 0.78 + 0.22 * state.gear.pos;
-    const yDrop = -0.055 * state.gear.pos;
-    activeLightsRig.noseTaxiGroup.position.y = yDrop;
+  // 5. Nose-Gear Strut-Mounted Taxi & Takeoff Light (NOSE)
+  //    Authentic gear-up proximity switch: cuts OFF completely when retracted (pos <= 0.34),
+  //    and tracks the exact rotated NoseGear strut lamp coordinates during transit & downlock!
+  const noseGearFade = smoothStage(state.gear.pos, 0.34, 0.82);
+  const noseVisible = state.lights.nose && noseGearFade > 0.02;
+  activeLightsRig.noseTaxiGroup.visible = noseVisible;
+  if (noseVisible) {
+    if (gearNodes.nose) {
+      const npBase = gearNodes.nose.position;
+      const rx = gearNodes.nose.rotation.x; // 1.50 rad retracted -> 0.0 rad deployed
+      const strutOffY = -0.105;
+      const strutOffZ = 0.026;
+      // Rotate local lamp offset around X axis to stay physically bolted onto NoseGear shock strut!
+      const ly = strutOffY * Math.cos(rx) - strutOffZ * Math.sin(rx);
+      const lz = strutOffY * Math.sin(rx) + strutOffZ * Math.cos(rx);
+      activeLightsRig.noseTaxiGroup.position.set(npBase.x, npBase.y + ly, npBase.z + lz);
+      activeLightsRig.noseTaxiGroup.rotation.x = rx;
+    } else if (activeLightsRig.taxiNoseFallback) {
+      const fb = activeLightsRig.taxiNoseFallback;
+      activeLightsRig.noseTaxiGroup.position.set(fb[0], fb[1], fb[2]);
+      activeLightsRig.noseTaxiGroup.rotation.x = 0;
+    }
     const np = activeLightsRig.noseProj;
-    np.cone.material.opacity = Math.min(0.82, (isNight ? 0.48 : (isGolden ? 0.22 : 0.13)) * tyndall * gFactor);
-    const nSc = np.lamp.userData.baseScale * (isNight ? 1.18 : 0.96) * gFactor;
+    np.cone.material.opacity = Math.min(0.82, (isNight ? 0.48 : (isGolden ? 0.22 : 0.13)) * tyndall * noseGearFade);
+    const nSc = np.lamp.userData.baseScale * (isNight ? 1.18 : 0.96) * noseGearFade;
     np.lamp.scale.set(nSc, nSc, 1);
-    activeLightsRig.noseWashLight.intensity = (isNight ? 1.25 : 0.72) * gFactor;
+    activeLightsRig.noseWashLight.intensity = (isNight ? 1.25 : 0.72) * noseGearFade;
   }
 
   // 6. Forward-Fuselage Wing & Engine Ice-Inspection Floodlights (WING)
@@ -1978,6 +2060,14 @@ async function refreshCurrentModelMaterial(preloadedMaps = null, preloadedLivery
         RotorPBR_AcousticDuct:    0.18,
       };
       node.material.envMapIntensity = envIntMap[matName] ?? 1.35;
+      if (
+        matName === "RotorPBR_InletDiffuser" ||
+        matName === "RotorPBR_AcousticBarrel" ||
+        matName === "RotorPBR_AcousticDuct" ||
+        matName === "RotorPBR_BrushedTitanium"
+      ) {
+        node.material.side = THREE.DoubleSide;
+      }
       if (node.name === "Airframe3DWindowsDoors" || node.parent?.name === "Airframe3DWindowsDoors") {
         node.material.polygonOffset = true;
         node.material.polygonOffsetFactor = -2;
@@ -3326,7 +3416,7 @@ async function boot() {
   initCockpitControls();
   initMetarConsoleControls();
 
-  const res = await fetch("./assets/catalog.json?v=8.0.3");
+  const res = await fetch("./assets/catalog.json?v=8.1.1");
   const catalog = await res.json();
   state.catalog = catalog;
 

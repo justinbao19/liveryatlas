@@ -541,20 +541,20 @@ def build_3d_articulated_highlift_surfaces(code, prim_norm, prim_fns, fus_radius
             # Order stations along `+X` (`x_left -> x_right`) so hinge axis `A.x > 0` on BOTH wings!
             stations.sort(key=lambda s: s["x"])
             s_l, s_r = stations[0], stations[-1]
-            p_hl_0 = s_l["sample"](0.785)
-            p_hl_1 = s_r["sample"](0.785)
-            h0 = (s_l["x"], 0.5 * (p_hl_0["yTop"] + p_hl_0["yBot"]) - 0.0008, p_hl_0["z"])
-            h1 = (s_r["x"], 0.5 * (p_hl_1["yTop"] + p_hl_1["yBot"]) - 0.0008, p_hl_1["z"])
+            p_hl_0 = s_l["sample"](0.805)
+            p_hl_1 = s_r["sample"](0.805)
+            h0 = (s_l["x"], p_hl_0["yBot"] - 0.0030, p_hl_0["z"])
+            h1 = (s_r["x"], p_hl_1["yBot"] - 0.0030, p_hl_1["z"])
             origin = ((h0[0] + h1[0]) * 0.5, (h0[1] + h1[1]) * 0.5, (h0[2] + h1[2]) * 0.5)
             axis = _norm3(h1[0] - h0[0], h1[1] - h0[1], h1[2] - h0[2])
             if axis[0] < 0:
                 axis = (-axis[0], -axis[1], -axis[2])
 
             avg_chord = sum(s["chord"] for s in stations) / len(stations)
-            # Authentic Fowler carriage translates aft (-Z) by 22.5% of local wing chord so the
-            # flap slides cleanly out behind the fixed wing trailing edge, opening a true Fowler slot!
-            fowler_dist = avg_chord * 0.225
-            fowler_vec = (0.0, -fowler_dist * 0.16, -fowler_dist * 0.987)
+            # Authentic slotted Fowler track arc: slides 24% chord aft (-Z) AND 9% chord downward (-Y)
+            # cleanly BELOW the fixed wing shroud so zero edge ever clips through the wing or track fairings!
+            fowler_dist = avg_chord * 0.245
+            fowler_vec = (0.0, -fowler_dist * 0.36, -fowler_dist * 0.933)
 
             uv_v, uv_i = [], []
             rib_v, rib_i = [], []
@@ -565,13 +565,13 @@ def build_3d_articulated_highlift_surfaces(code, prim_norm, prim_fns, fus_radius
             prof_rows = []
             for st in stations:
                 sx = st["x"]
-                c_shroud = st["sample"](0.785)
-                c_mid    = st["sample"](0.895)
-                y_top_f  = c_shroud["yTop"] - 0.0008
-                y_bot_f  = c_shroud["yBot"] - 0.0004
+                c_shroud = st["sample"](0.805)
+                c_mid    = st["sample"](0.905)
+                y_top_f  = c_shroud["yTop"] - 0.0020
+                y_bot_f  = c_shroud["yBot"] - 0.0018
                 y_nose_c = 0.5 * (y_top_f + y_bot_f)
-                r_nose   = max(0.0022, 0.42 * max(0.003, y_top_f - y_bot_f))
-                z_nose   = c_shroud["z"] + st["chord"] * 0.018
+                r_nose   = max(0.0020, 0.38 * max(0.003, y_top_f - y_bot_f))
+                z_nose   = c_shroud["z"] + st["chord"] * 0.012
 
                 prof_rows.append({
                     "x": sx,
@@ -608,23 +608,22 @@ def build_3d_articulated_highlift_surfaces(code, prim_norm, prim_fns, fus_radius
                            _sanitize_quad_uvs((r0["uvTE"], r1["uvTE"], r1["uvBotM"], r0["uvBotM"]), fb_bot_uv))
                 _emit_quad(uv_v, uv_i, r0["botMid"], r1["botMid"], r1["botFwd"], r0["botFwd"], r0["nBot"],
                            _sanitize_quad_uvs((r0["uvBotM"], r1["uvBotM"], r1["uvBotF"], r0["uvBotF"]), fb_bot_uv))
-                # Metallic rounded Fowler leading-edge nose & double-slotted fore-flap vane (`Mat 7`)
+                # Metallic rounded Fowler leading-edge nose (`Mat 7`, sleek closed airfoil — no protruding flat vane slab!)
                 _emit_quad(rib_v, rib_i, r0["nose"], r1["nose"], r1["topFwd"], r0["topFwd"], (0.0, 0.65, 0.76))
                 _emit_quad(rib_v, rib_i, r0["botFwd"], r1["botFwd"], r1["nose"], r0["nose"], (0.0, -0.65, 0.76))
-                _emit_quad(rib_v, rib_i, r0["vaneLE"], r1["vaneLE"], r1["vaneTE"], r0["vaneTE"], (0.0, 0.85, 0.52))
                 # Static dark wing-shroud cove wall (`HighLiftCoves`, faces `-Z`)
                 _emit_quad(cove_v, cove_i, r0["coveTop"], r1["coveTop"], r1["coveBot"], r0["coveBot"], (0.0, -0.15, -0.98))
 
-            # End-cap aerodynamic ribs + internal Fowler track roller arms (`Mat 7`)
+            # Flush end-cap aerodynamic ribs + recessed Fowler track arms (`Mat 7`)
             for end_r, nx_end in ((prof_rows[0], -1.0), (prof_rows[-1], 1.0)):
                 _emit_quad(rib_v, rib_i, end_r["nose"], end_r["topFwd"], end_r["topMid"], end_r["botMid"], (nx_end, 0.0, 0.0))
                 _emit_tri(rib_v, rib_i, end_r["topMid"], end_r["te"], end_r["botMid"], (nx_end, 0.0, 0.0))
                 _emit_tri(rib_v, rib_i, end_r["nose"], end_r["botMid"], end_r["botFwd"], (nx_end, 0.0, 0.0))
 
             for tr_r in (prof_rows[1], prof_rows[-2]):
-                p_a = tr_r["nose"]
-                p_b = (p_a[0], p_a[1] - 0.008, p_a[2] + avg_chord * 0.13)
-                _add_local_rod(rib_v, rib_i, p_a, p_b, 0.0032, 6)
+                p_a = (tr_r["nose"][0], tr_r["nose"][1] - 0.002, tr_r["nose"][2])
+                p_b = (p_a[0], p_a[1] - 0.006, p_a[2] + avg_chord * 0.095)
+                _add_local_rod(rib_v, rib_i, p_a, p_b, 0.0024, 6)
 
             node_nm = f"{prefix}{base_nm}"
             parts.append((node_nm, origin, [(uv_v, uv_i, MAT_WING_UV), (rib_v, rib_i, MAT_ALLOY_RIB)], None))
@@ -680,8 +679,10 @@ def build_3d_articulated_highlift_surfaces(code, prim_norm, prim_fns, fus_radius
                     axis = (-axis[0], -axis[1], -axis[2])
 
                 avg_chord = sum(s["chord"] for s in stations) / len(stations)
-                slat_travel = avg_chord * 0.086
-                slat_vec = (0.0, -slat_travel * 0.36, slat_travel * 0.933)
+                # True curved leading-edge slat rail: translate 12.8% chord FORWARD & DOWNWARD
+                # so the entire slat shell cleanly clears ahead of the fixed wing nose with ZERO clipping!
+                slat_travel = avg_chord * 0.128
+                slat_vec = (0.0, -slat_travel * 0.46, slat_travel * 0.888)
 
                 met_v, met_i = [], []
                 trk_v, trk_i = [], []
@@ -692,15 +693,16 @@ def build_3d_articulated_highlift_surfaces(code, prim_norm, prim_fns, fus_radius
                 s_rows = []
                 for st in stations:
                     sx = st["x"]
-                    c_aft = st["sample"](0.085)
-                    c_mid = st["sample"](0.032)
+                    c_aft = st["sample"](0.072)
+                    c_mid = st["sample"](0.028)
+                    # Sleek outer C-section slat shell with inner cove pushed forward so zero polygon pierces wing nose!
                     s_rows.append({
                         "x": sx,
-                        "topAft": to_sloc((sx, c_aft["yTop"] + 0.00045, c_aft["z"])),
-                        "topMid": to_sloc((sx, c_mid["yTop"] + 0.00055, c_mid["z"])),
-                        "le":     to_sloc((sx, st["yLE"], st["zLE"] + 0.0006)),
-                        "botMid": to_sloc((sx, c_mid["yBot"] - 0.00045, c_mid["z"])),
-                        "inCove": to_sloc((sx, 0.5 * (c_aft["yTop"] + c_mid["yBot"]), c_mid["z"] - st["chord"] * 0.015)),
+                        "topAft": to_sloc((sx, c_aft["yTop"] + 0.0014, c_aft["z"] + 0.002)),
+                        "topMid": to_sloc((sx, c_mid["yTop"] + 0.0015, c_mid["z"] + 0.003)),
+                        "le":     to_sloc((sx, st["yLE"] - 0.0004, st["zLE"] + 0.004)),
+                        "botMid": to_sloc((sx, c_mid["yBot"] - 0.0008, c_mid["z"] + 0.0025)),
+                        "inCove": to_sloc((sx, 0.5 * (c_aft["yTop"] + c_mid["yBot"]), c_mid["z"] + 0.001)),
                         "nTop":   c_mid["nTop"],
                         "nBot":   c_mid["nBot"],
                         "coveUp": (sx, c_aft["yTop"] - 0.0004, c_aft["z"] + st["chord"] * 0.015),

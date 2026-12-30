@@ -645,6 +645,20 @@ def redraw_3d_projected_windows_doors_and_pbr(
     3. Bakes distortion-free `_NORMAL.png` (ZERO melted cockpit normal crater!) and blotch-free per-pixel barycentric
        `_ORM.png` (clean front 7%-chord duralumin wing leading edge, smooth chrome nacelle lip, 0.04 mirror-glass windows).
     """
+    import json
+    cache_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "windows_cache.json")
+    w_cache = {}
+    if os.path.exists(cache_path):
+        try:
+            with open(cache_path, encoding="utf-8") as cf:
+                w_cache = json.load(cf)
+        except Exception:
+            w_cache = {}
+
+    if detect_only and code in w_cache:
+        cd = w_cache[code]
+        return [tuple(x) for x in cd["wins"]], {int(k): [tuple(v) for v in vs] for k, vs in cd["doors"].items()}
+
     white_path = os.path.join(white_dir, f"{code}_WHITE.png")
     if not os.path.exists(white_path):
         return [], {}
@@ -901,13 +915,12 @@ def redraw_3d_projected_windows_doors_and_pbr(
         acap_doors.append((z_at(0.48), ym_main - 0.02, 0.25, 0.48, True))
         acap_doors.append((z_at(0.97), ym_main - 0.08, 0.38, 0.80, False))
 
-    # Resolve final per-side doors `(side_s, dz, dy, dhw, dhh, is_ow)` & windows `(side_s, wz, wy, wid)`
+    # Resolve final per-side doors `(side_s, dz, dy, dhw, dhh, is_ow)` & ruler-straight aligned 3D windows `(side_s, wz, wy, wid)`
     use_detected = (len(detected_wins_by_side[1]) >= 16 and len(detected_wins_by_side[-1]) >= 16)
     doors_per_side = {}
     for s_val in (1, -1):
         det_d = list(detected_doors_by_side[s_val])
         if len(det_d) >= 2:
-            # Append upper-deck doors on A388 / B744 if paintkit detector only scanned main deck
             if code == "A388" and y_upper_3d is not None:
                 ym_up = y_upper_3d * m_per_unit
                 for fr in (0.08, 0.46, 0.88):
@@ -922,12 +935,33 @@ def redraw_3d_projected_windows_doors_and_pbr(
     w_serial = 0
     if use_detected:
         for s_val in (1, -1):
-            # Sort forward -> aft (`-wz`) so shade pattern is deterministic
-            for wzm, wym, *_ in sorted(detected_wins_by_side[s_val], key=lambda x: -x[0]):
-                # Skip if overlapping a door observation window
-                on_door = any(abs(wzm - dz) < (dhw * 0.85) and abs(wym - dy) < (dhh * 0.95)
+            raw_side = sorted(detected_wins_by_side[s_val], key=lambda x: -x[0])
+            # Cluster into discrete horizontal cabin decks (main vs upper) & snap every window
+            # to a razor-straight deck centerline `y_deck_line` — ZERO vertical wobble!
+            deck_clusters = []
+            for wzm, wym, *_ in raw_side:
+                if abs(wym - ym_main) < 0.95:
+                    deck_clusters.append((0, wzm, wym))
+                elif y_upper_3d is not None and abs(wym - y_upper_3d * m_per_unit) < 0.95:
+                    deck_clusters.append((1, wzm, wym))
+            deck_y_snap = {0: ym_main}
+            if y_upper_3d is not None:
+                deck_y_snap[1] = y_upper_3d * m_per_unit
+            for dk_id in (0, 1):
+                ys_dk = [it[2] for it in deck_clusters if it[0] == dk_id]
+                if len(ys_dk) >= 4:
+                    deck_y_snap[dk_id] = float(np.median(ys_dk))
+
+            kept_z_by_dk = {0: [], 1: []}
+            for dk_id, wzm, _ in deck_clusters:
+                wym = deck_y_snap[dk_id]
+                # Reject overlapping duplicates closer than 0.34m on same deck
+                if any(abs(wzm - kz) < 0.34 for kz in kept_z_by_dk[dk_id]):
+                    continue
+                on_door = any(abs(wzm - dz) < (dhw * 0.92) and abs(wym - dy) < (dhh * 0.95)
                               for dz, dy, dhw, dhh, _ in doors_per_side[s_val])
                 if not on_door:
+                    kept_z_by_dk[dk_id].append(wzm)
                     win_items.append((s_val, wzm, wym, w_serial))
                     w_serial += 1
     else:
@@ -953,6 +987,17 @@ def redraw_3d_projected_windows_doors_and_pbr(
         for s_val in (1, -1):
             for zc, y_dk, ws in acap_wins:
                 win_items.append((s_val, zc, y_dk, ws))
+
+    # Persist exact ruler-straight 3D window & door layout so future `--meshes-only` rebuilds stay 100% idempotent!
+    w_cache[code] = {
+        "wins": [list(x) for x in win_items],
+        "doors": {str(k): [list(v) for v in vs] for k, vs in doors_per_side.items()},
+    }
+    try:
+        with open(cache_path, "w", encoding="utf-8") as cf:
+            json.dump(w_cache, cf)
+    except Exception:
+        pass
 
     if detect_only:
         return win_items, doors_per_side
@@ -1106,7 +1151,8 @@ def redraw_3d_projected_windows_doors_and_pbr(
 
     # Upgrade All Upstream Artist Liveries (`{code}_{iata}.png` + `retroUpstreamIds`) to Crisp 2048x2048
     # with Exact Centroid-Matched Vector Windows & Crisp Vector Doors (preserving plugged windows & cheatlines!)
-    if use_detected:
+    # Remove legacy 2D window/door stamping on upstream liveries so ONLY crisp 3D `Airframe3DWindowsDoors` render!
+    if False and use_detected:
         up_ids = [f"{code}_{tag}" for tag in (entry.get("upstreamTags") or [])] + list(entry.get("retroUpstreamIds") or [])
         # Pre-index pixel coordinates per window uid for fast per-livery plugged-window check
         uid_ys, uid_xs = np.where(pixel_win_uid >= 0)
@@ -1157,9 +1203,11 @@ def redraw_3d_projected_windows_doors_and_pbr(
                 up_path, optimize=True
             )
 
-    # Save Spotless 2048x2048 `<CODE>_WHITE.png` with Newly Redrawn Vector Doors & Layered Glass Windows!
+    # Save Spotless 2048x2048 `<CODE>_WHITE.png` with window/door duplicates cleanly scrubbed!
+    # (`Airframe3DWindowsDoors` renders razor-sharp 3D beveled windows & doors directly on the curved skin;
+    #  keeping `_WHITE.png` free of 2D painted windows completely eliminates double-stacking & ghost windows!)
     clean_rgba = np.dstack([clean_rgb, np.full((P, P), 255, dtype=np.uint8)])
-    final_white = Image.alpha_composite(Image.fromarray(clean_rgba, mode="RGBA"), win_ov_img)
+    final_white = Image.fromarray(clean_rgba, mode="RGBA")
     final_white.save(white_path, optimize=True)
     final_white.save(os.path.join(liv_dir, f"{code}_WHITE.png"), optimize=True)
 
@@ -1320,17 +1368,12 @@ def redraw_3d_projected_windows_doors_and_pbr(
     ], axis=-1).astype(np.uint8)
     Image.fromarray(nrm_rgb, mode="RGB").save(os.path.join(pbr_dir, f"{code}_NORMAL.png"), optimize=True)
 
-    # 6. High-DPI 2048x2048 Cabin Window Emissive Map (`_EMISSIVE.png`) synced 1:1 with new vector windows!
+    # 6. High-DPI 2048x2048 Cockpit-Only Emissive Map (`_EMISSIVE.png`)
+    #    Cabin windows glow strictly via the real 3D `AirframePBR_WindowGlass` & `AirframePBR_WindowShade`
+    #    geometry meshes — ZERO 2D blurry window blobs or Karman-fillet emissive streaks!
     emit = np.zeros((P, P, 3), dtype=np.uint8)
-    wys, wxs = np.where(win_emit_id >= 0)
-    if len(wxs) > 0:
-        wids = win_emit_id[wys, wxs]
-        sh = (wids * 37 + 11) % 19
-        emit[wys, wxs, 0] = np.where(sh == 0, 18, np.where(sh <= 3, 174, 252)).astype(np.uint8)
-        emit[wys, wxs, 1] = np.where(sh == 0, 14, np.where(sh <= 3, 132, 206)).astype(np.uint8)
-        emit[wys, wxs, 2] = np.where(sh == 0,  8, np.where(sh <= 3,  76, 136)).astype(np.uint8)
     cys, cxs = np.where(cockpit_glass)
     if len(cxs) > 0:
-        emit[cys, cxs] = (34, 52, 58)
+        emit[cys, cxs] = (38, 56, 64)
     Image.fromarray(emit, mode="RGB").save(os.path.join(pbr_dir, f"{code}_EMISSIVE.png"), optimize=True)
     return win_items, doors_per_side

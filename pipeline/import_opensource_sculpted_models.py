@@ -1050,8 +1050,12 @@ def parse_and_compile_sculpted_ac(spec, upstream_tags, retro_ids=None, meshes_on
         "retroUpstreamIds": list(retro_ids or []),
     }
 
+    # When PBR_REBUILD=1 is set, also regenerate spotless `<CODE>_WHITE.png` (without 2D window duplicates)
+    # and cockpit-only `<CODE>_EMISSIVE.png` while preserving all existing livery PNGs!
+    pbr_rebuild = os.environ.get("PBR_REBUILD") == "1"
     win_items, doors_per_side = redraw_3d_projected_windows_doors_and_pbr(
-        code, entry, prim_norm, prim_fns, fus_radius, WHITE_DIR, LIV_DIR, PBR_DIR, detect_only=meshes_only
+        code, entry, prim_norm, prim_fns, fus_radius, WHITE_DIR, LIV_DIR, PBR_DIR,
+        detect_only=(meshes_only and not pbr_rebuild)
     )
 
     # v7.0 Sculpted 3D Aerodynamic Wing-to-Body Karman Fillets (eliminates 90-degree wing-fuselage cut crease!)
@@ -1307,34 +1311,36 @@ def build_underwing_flap_canoes(prim_norm, prim_fns, fus_radius, max_x, engines_
                         best_d = d
                         best_uv = uv
 
-        hw = (0.0135 if is_wide else 0.0105) * (1.08 - 0.35 * frac)
-        hd = (0.026 if is_wide else 0.020) * (1.08 - 0.35 * frac)
-        z_front = z_te + 0.42 * chord
-        z_back = z_te - 0.13 * chord
+        hw = (0.0105 if is_wide else 0.0082) * (1.06 - 0.30 * frac)
+        hd = (0.0185 if is_wide else 0.0145) * (1.06 - 0.30 * frac)
+        z_front = z_te + 0.44 * chord
+        z_back = z_te - 0.08 * chord
 
         for sign_x in (1.0, -1.0):
             xc = sign_x * x_st
-            y_top = y_under + 0.004
+            # Flush with lower wing box at front (`y_under + 0.002`), tapering gently downward behind `z_te`
+            # so canoes look solidly mounted under the wing while clearing deployed Fowler flaps cleanly!
             n_ax = 6
             n_th = 8
             rings = []
             for ai in range(n_ax + 1):
                 t = ai / n_ax  # 0 front -> 1 rear tip
                 zz = z_front + (z_back - z_front) * t
-                # Teardrop profile: fuller forward-mid, sharp aerodynamic tailcone aft
                 prof = math.sin(math.pi * (t ** 0.72))
-                rings.append((zz, hw * prof, hd * prof))
+                aft_frac = max(0.0, (t - 0.62) / 0.38)
+                y_top = (y_under + 0.002) - aft_frac * aft_frac * (0.022 if is_wide else 0.015)
+                rings.append((zz, y_top, hw * prof, hd * prof))
 
             for ai in range(n_ax):
-                z0, w0, d0 = rings[ai]
-                z1, w1, d1 = rings[ai + 1]
+                z0, yt0, w0, d0 = rings[ai]
+                z1, yt1, w1, d1 = rings[ai + 1]
                 for ti in range(n_th):
                     a0 = math.pi + (ti / n_th) * math.pi       # pi .. 2*pi (lower half-ellipse!)
                     a1 = math.pi + ((ti + 1) / n_th) * math.pi
-                    p00 = (xc + w0 * math.cos(a0), y_top + d0 * math.sin(a0), z0)
-                    p01 = (xc + w0 * math.cos(a1), y_top + d0 * math.sin(a1), z0)
-                    p11 = (xc + w1 * math.cos(a1), y_top + d1 * math.sin(a1), z1)
-                    p10 = (xc + w1 * math.cos(a0), y_top + d1 * math.sin(a0), z1)
+                    p00 = (xc + w0 * math.cos(a0), yt0 + d0 * math.sin(a0), z0)
+                    p01 = (xc + w0 * math.cos(a1), yt0 + d0 * math.sin(a1), z0)
+                    p11 = (xc + w1 * math.cos(a1), yt1 + d1 * math.sin(a1), z1)
+                    p10 = (xc + w1 * math.cos(a0), yt1 + d1 * math.sin(a0), z1)
                     for tri_pts in ((p00, p10, p11), (p00, p11, p01)):
                         ax, ay, az = tri_pts[1][0]-tri_pts[0][0], tri_pts[1][1]-tri_pts[0][1], tri_pts[1][2]-tri_pts[0][2]
                         bx, by, bz = tri_pts[2][0]-tri_pts[0][0], tri_pts[2][1]-tri_pts[0][1], tri_pts[2][2]-tri_pts[0][2]

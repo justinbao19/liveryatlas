@@ -237,7 +237,28 @@ def build_3d_wing_fuselage_karman_fillets(code, prim_norm, prim_fns, fus_radius,
     verts = []
     idxs = []
 
+    # Cleanest guaranteed solid-paint UV strictly BELOW the fuselage window line (zero golden window streaking!)
+    best_clean_uv = {}
     for side_s in (1.0, -1.0):
+        cands = []
+        for tri, fn in zip(prim_norm, prim_fns):
+            if fn[0] * side_s < 0.45:
+                continue
+            pts = [p for p, _ in tri]
+            if max(abs(p[0]) for p in pts) > fus_radius * 1.12:
+                continue
+            yc = sum(p[1] for p in pts) / 3.0
+            zc = sum(p[2] for p in pts) / 3.0
+            if -0.20 * max_z <= zc <= 0.35 * max_z and -0.22 <= yc <= -0.06:
+                cands.append((abs(yc + 0.14), tri[0][1]))
+        if cands:
+            cands.sort(key=lambda item: item[0])
+            best_clean_uv[side_s] = cands[0][1]
+        else:
+            best_clean_uv[side_s] = (0.5, 0.5)
+
+    for side_s in (1.0, -1.0):
+        uv_belly_clean = best_clean_uv[side_s]
         # Upper wing fillet (`dir_y = +1`) & Lower wing fillet (`dir_y = -1`)
         for dir_y in (1.0, -1.0):
             # On high-wing AT72, upper wing is already flush with fuselage crown, so only lower high-wing fillet is needed
@@ -253,7 +274,6 @@ def build_3d_wing_fuselage_karman_fillets(code, prim_norm, prim_fns, fus_radius,
                 h_loc = h_fus  * (0.045 + 0.955 * taper) * (1.0 if dir_y > 0 else 0.80)
 
                 # Locate wing surface at `(side_s * (fus_r_est + w_loc), z_q)`
-                # First find local fuselage X near wing height
                 y_max_f = 0.25 if code == "AT72" else (-0.03 if code == "CRJ9" else 0.05)
                 w_hit = raycast_vertical_surface_y(
                     prim_norm, prim_fns, side_s * (fus_radius + w_loc), z_q,
@@ -269,8 +289,8 @@ def build_3d_wing_fuselage_karman_fillets(code, prim_norm, prim_fns, fus_radius,
                 if f_corner is None or f_anchor is None:
                     continue
 
-                x_cor, n_cor, uv_cor = f_corner
-                x_fus, n_fus, uv_fus = f_anchor
+                x_cor, n_cor, _ = f_corner
+                x_fus, n_fus, _ = f_anchor
 
                 # Re-sample wing outboard edge at `x_wing = x_cor + side_s * w_loc`
                 x_wing = x_cor + side_s * w_loc
@@ -292,19 +312,13 @@ def build_3d_wing_fuselage_karman_fillets(code, prim_norm, prim_fns, fus_radius,
                 p0 = (x_fus + n_fus[0] * 0.0003, yw_prelim + dir_y * h_loc + n_fus[1] * 0.0003, z_q)
                 p2 = (x_wing + n_wing[0] * 0.0003, y_wing + n_wing[1] * 0.0003, z_q)
                 # Quadratic Bezier control point tucked slightly toward wing-fuselage corner `(x_cor, y_wing)`
-                # so the fillet forms a true concave aerodynamic Karman fairing!
                 pc = (
                     x_cor + side_s * w_loc * 0.16,
                     y_wing + dir_y * h_loc * 0.16,
                     z_q,
                 )
 
-                # Use strictly fuselage-island `uv_fus` across all 7 arc points (guarded against UV-island jumps)
-                # so the Karman fillet NEVER interpolates across disconnected wing/tail UV islands!
-                if rows:
-                    prev_uv = rows[-1][0][6:8]
-                    if abs(uv_fus[0] - prev_uv[0]) > 0.16 or abs(uv_fus[1] - prev_uv[1]) > 0.16:
-                        uv_fus = prev_uv
+                # Strictly use spotless lower-fuselage solid paint UV (NEVER window-belt UVs!)
                 row_pts = []
                 for ai in range(n_arc):
                     t = ai / (n_arc - 1)
@@ -313,7 +327,7 @@ def build_3d_wing_fuselage_karman_fillets(code, prim_norm, prim_fns, fus_radius,
                     by = om * om * p0[1] + 2.0 * om * t * pc[1] + t * t * p2[1]
                     bz = z_q
                     bn = _lerp_norm(n_fus, n_wing, t)
-                    row_pts.append((bx, by, bz, bn[0], bn[1], bn[2], uv_fus[0], uv_fus[1]))
+                    row_pts.append((bx, by, bz, bn[0], bn[1], bn[2], uv_belly_clean[0], uv_belly_clean[1]))
                 rows.append(row_pts)
 
             if len(rows) < 3:
@@ -323,11 +337,6 @@ def build_3d_wing_fuselage_karman_fillets(code, prim_norm, prim_fns, fus_radius,
             for r_pts in rows:
                 verts.extend(r_pts)
 
-            # Check triangle winding so front face aligns with outward normal `(side_s, dir_y, 0)`!
-            # Along `si` increasing: `z` decreases (`-Z`).
-            # Along `ai` increasing (`t: 0 -> 1`): moves from fuselage (`y_fus`) to wing (`|x|` increases by `side_s`, `y` moves by `-dir_y`).
-            # Wait: `d_si = (0, 0, -1)`; `d_ai = (side_s * dx, -dir_y * dy, 0)`.
-            # `d_si x d_ai = (0, 0, -1) x (side_s*dx, -dir_y*dy, 0) = (-dir_y*dy, -side_s*dx, 0)` -> opposite of `(side_s, dir_y, 0)` when `side_s * dir_y > 0`!
             flip = (side_s * dir_y) > 0
             for ri in range(len(rows) - 1):
                 for ai in range(n_arc - 1):
@@ -676,9 +685,9 @@ def build_3d_jet_rear_exhaust_nozzles(code, engines_meta, prim_norm, prim_fns):
             r_cowl_te = r_nac * 0.58
 
         r_nozzle = max(r_nac * 0.30, min(r_nac * 0.62, r_cowl_te * 0.84))
-        z_s0 = min(z_in - 0.14, z_cowl_te + 0.015)
+        z_s0 = min(z_in - 0.10, z_cowl_te + 0.028)
         z_s1 = min(z_s0 - 0.035, z_cowl_te - r_nac * 0.36)
-        n_seg = 28
+        n_seg = 48
 
         # 1) Outer & Inner Brushed-Inconel Core Exhaust Sleeve (`z_s0 -> z_s1`, strictly inside `r_cowl_te`!)
         b_sl = len(exh_v)

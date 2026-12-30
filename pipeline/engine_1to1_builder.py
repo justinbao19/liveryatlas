@@ -396,16 +396,22 @@ def _append_sculpted_intake_barrel_and_ogv(buckets, cx, cy, z_join, z_fan, z_bac
     z_abr_fwd  = z_join - 0.84 * span_fwd
     z_abr_aft  = max(z_back + 0.015, z_fan - 0.20 * r_duct)
 
-    # 1. Forward Aluminum Inner Throat Diffuser Collar (`r_join -> r_duct`, overlaps 8mm behind front D-lip skirt for zero seam!)
-    _add_inward_cylinder_band(v_alu, i_alu, cx, cy, z_join + 0.009, z_diff_end, r_join, r_duct, 36)
+    # 1. Forward Aluminum Inner Throat Diffuser Bell-Mouth Collar (`48`-seg, strictly inside front D-lip!)
+    #    Keep `r_bell_0 <= r_duct * 0.996` so zero cylinder triangle ever pokes through the `.ac` rounded D-lip!
+    r_bell_0 = min(r_join, r_duct * 0.996)
+    r_bell_1 = r_duct * 0.992
+    z_bell_0 = z_join + 0.008
+    z_bell_1 = z_join - 0.004
+    _add_inward_cylinder_band(v_alu, i_alu, cx, cy, z_bell_0, z_bell_1, r_bell_0, r_bell_1, 48)
+    _add_inward_cylinder_band(v_alu, i_alu, cx, cy, z_bell_1, z_diff_end, r_bell_1, r_duct, 48)
 
     # 2. Perforated Dark Acoustic Liner Barrel split by 2 Machined Aluminum Acoustic Splice Rings!
     r_splice = r_duct * 0.996
-    _add_inward_cylinder_band(v_aco, i_aco, cx, cy, z_diff_end, z_sp1_a, r_duct, r_duct, 36)
-    _add_inward_cylinder_band(v_alu, i_alu, cx, cy, z_sp1_a, z_sp1_b, r_splice, r_splice, 36)
-    _add_inward_cylinder_band(v_aco, i_aco, cx, cy, z_sp1_b, z_sp2_a, r_duct, r_duct, 36)
-    _add_inward_cylinder_band(v_alu, i_alu, cx, cy, z_sp2_a, z_sp2_b, r_splice, r_splice, 36)
-    _add_inward_cylinder_band(v_aco, i_aco, cx, cy, z_sp2_b, z_abr_fwd, r_duct, r_duct, 36)
+    _add_inward_cylinder_band(v_aco, i_aco, cx, cy, z_diff_end, z_sp1_a, r_duct, r_duct, 48)
+    _add_inward_cylinder_band(v_alu, i_alu, cx, cy, z_sp1_a, z_sp1_b, r_splice, r_splice, 48)
+    _add_inward_cylinder_band(v_aco, i_aco, cx, cy, z_sp1_b, z_sp2_a, r_duct, r_duct, 48)
+    _add_inward_cylinder_band(v_alu, i_alu, cx, cy, z_sp2_a, z_sp2_b, r_splice, r_splice, 48)
+    _add_inward_cylinder_band(v_aco, i_aco, cx, cy, z_sp2_b, z_abr_fwd, r_duct, r_duct, 48)
 
     # Authentic T2/P2 Total Air Temperature Sensor Probe mounted on upper-inboard acoustic wall (`~10:30` / `1:30` clock)
     ang_probe = math.radians(145.0 if side_s > 0 else 35.0)
@@ -431,7 +437,7 @@ def _append_sculpted_intake_barrel_and_ogv(buckets, cx, cy, z_join, z_fan, z_bac
     i_alu.extend([b_pr, b_pr+1, b_pr+2, b_pr, b_pr+2, b_pr+3, b_pr+4, b_pr+6, b_pr+5, b_pr+4, b_pr+7, b_pr+6])
 
     # 3. Fan Containment Abradable Rub-Strip Track + Aft Bypass Duct Wall (`z_abr_fwd -> z_back`)
-    _add_inward_cylinder_band(v_abr, i_abr, cx, cy, z_abr_fwd, z_back, r_duct, r_duct * 0.985, 36)
+    _add_inward_cylinder_band(v_abr, i_abr, cx, cy, z_abr_fwd, z_back, r_duct, r_duct * 0.985, 48)
 
     # 4. Stationary 36-Vane Bypass Outlet Guide Vanes (OGV Stator Ring) behind Spinning Fan!
     z_ogv_le = max(z_back + 0.022, z_fan - 0.22 * r_duct)

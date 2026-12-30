@@ -1,5 +1,5 @@
 {
-  "version": "8.0.3",
+  "version": "8.1.1",
   "stats": {
     "airframes": 25,
     "airlines": 130,
@@ -24,8 +24,8 @@
       "enginesLabel": "2× Rolls-Royce Trent XWB-84",
       "engineCount": 2,
       "meshOrigin": "FlightGear fgdata/AI/Aircraft/A350/Models/359.ac",
-      "vertices": 44305,
-      "triangles": 44670,
+      "vertices": 44937,
+      "triangles": 45422,
       "portWingtip": [
         2.0824,
         0.0409,
@@ -153,6 +153,7 @@
         -2.2258
       ],
       "glbPath": "assets/meshes/glb/A359.glb",
+      "wmeshPath": "assets/meshes/wmesh/A359.wmesh",
       "whiteTexturePath": "assets/textures/white/A359_WHITE.png",
       "emissiveMapPath": "assets/textures/pbr/A359_EMISSIVE.png",
       "normalMapPath": "assets/textures/pbr/A359_NORMAL.png",
@@ -237,72 +238,72 @@
             "kind": "flap",
             "origin": [
               0.51869,
-              -0.12878,
-              0.01144
+              -0.14574,
+              -0.00688
             ],
             "axis": [
-              0.98976,
-              0.14256,
-              0.00696
+              0.99084,
+              0.13505,
+              0.00047
             ],
             "fowlerVec": [
               0.0,
-              -0.0277,
-              -0.17086
+              -0.06786,
+              -0.17587
             ]
           },
           "PortFlapOutb": {
             "kind": "flap",
             "origin": [
               1.19635,
-              -0.04973,
-              -0.24469
+              -0.06475,
+              -0.25725
             ],
             "axis": [
-              0.87014,
-              0.09893,
-              -0.48277
+              0.87421,
+              0.11574,
+              -0.47156
             ],
             "fowlerVec": [
               0.0,
-              -0.01692,
-              -0.10437
+              -0.04145,
+              -0.10743
             ]
           },
           "StarboardFlapInb": {
             "kind": "flap",
             "origin": [
               -0.51869,
-              -0.12946,
-              0.01097
+              -0.14645,
+              -0.0073
             ],
             "axis": [
-              0.98923,
-              -0.14633,
-              -0.00459
+              0.99021,
+              -0.13955,
+              0.00168
             ],
             "fowlerVec": [
               0.0,
-              -0.02768,
-              -0.17075
+              -0.06781,
+              -0.17575
             ]
           },
           "StarboardFlapOutb": {
             "kind": "flap",
             "origin": [
               -1.19635,
-              -0.04949,
-              -0.24445
+              -0.06404,
+              -0.25703
             ],
             "axis": [
-              0.8699,
-              -0.09942,
-              0.4831
+              0.87388,
+              -0.11723,
+              0.4718
             ],
             "fowlerVec": [
               0.0,
-              -0.01693,
-              -0.10443
+              -0.04147,
+              -0.10749
             ]
           },
           "PortSlat0": {
@@ -319,8 +320,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.02376,
-              0.06157
+              -0.04518,
+              0.08722
             ]
           },
           "PortSlat1": {
@@ -337,8 +338,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.01293,
-              0.03351
+              -0.02459,
+              0.04747
             ]
           },
           "StarboardSlat0": {
@@ -355,8 +356,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.02389,
-              0.06192
+              -0.04543,
+              0.08771
             ]
           },
           "StarboardSlat1": {
@@ -373,8 +374,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.01285,
-              0.0333
+              -0.02443,
+              0.04717
             ]
           },
           "PortSpoilerInb": {
@@ -458,8 +459,8 @@
       "enginesLabel": "2× Rolls-Royce Trent XWB-97",
       "engineCount": 2,
       "meshOrigin": "FlightGear fgdata/AI/Aircraft/A350/Models/359.ac",
-      "vertices": 51446,
-      "triangles": 52778,
+      "vertices": 52074,
+      "triangles": 53530,
       "portWingtip": [
         1.8851,
         0.037,
@@ -587,6 +588,7 @@
         -2.2362
       ],
       "glbPath": "assets/meshes/glb/A35K.glb",
+      "wmeshPath": "assets/meshes/wmesh/A35K.wmesh",
       "whiteTexturePath": "assets/textures/white/A35K_WHITE.png",
       "emissiveMapPath": "assets/textures/pbr/A35K_EMISSIVE.png",
       "normalMapPath": "assets/textures/pbr/A35K_NORMAL.png",
@@ -671,72 +673,72 @@
             "kind": "flap",
             "origin": [
               0.47274,
-              -0.11575,
-              0.0104
+              -0.13075,
+              -0.00619
             ],
             "axis": [
-              0.98955,
-              0.14331,
-              0.01578
+              0.99044,
+              0.13768,
+              0.00842
             ],
             "fowlerVec": [
               0.0,
-              -0.02497,
-              -0.15404
+              -0.06118,
+              -0.15855
             ]
           },
           "PortFlapOutb": {
             "kind": "flap",
             "origin": [
               1.08365,
-              -0.04508,
-              -0.22067
+              -0.059,
+              -0.23214
             ],
             "axis": [
-              0.86908,
-              0.09894,
-              -0.48468
+              0.87322,
+              0.116,
+              -0.47331
             ],
             "fowlerVec": [
               0.0,
-              -0.01537,
-              -0.09483
+              -0.03766,
+              -0.09761
             ]
           },
           "StarboardFlapInb": {
             "kind": "flap",
             "origin": [
               -0.47274,
-              -0.11648,
-              0.01017
+              -0.13151,
+              -0.0064
             ],
             "axis": [
-              0.98893,
-              -0.14768,
-              -0.01445
+              0.98971,
+              -0.14289,
+              -0.00722
             ],
             "fowlerVec": [
               0.0,
-              -0.02496,
-              -0.15398
+              -0.06116,
+              -0.15849
             ]
           },
           "StarboardFlapOutb": {
             "kind": "flap",
             "origin": [
               -1.08365,
-              -0.04483,
-              -0.22095
+              -0.05826,
+              -0.23238
             ],
             "axis": [
-              0.86928,
-              -0.09941,
-              0.48422
+              0.8733,
+              -0.11734,
+              0.47283
             ],
             "fowlerVec": [
               0.0,
-              -0.01536,
-              -0.09475
+              -0.03763,
+              -0.09753
             ]
           },
           "PortSlat0": {
@@ -753,8 +755,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.02138,
-              0.0554
+              -0.04066,
+              0.07849
             ]
           },
           "PortSlat1": {
@@ -771,8 +773,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.01172,
-              0.03038
+              -0.02229,
+              0.04303
             ]
           },
           "StarboardSlat0": {
@@ -789,8 +791,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.02151,
-              0.05576
+              -0.04091,
+              0.07898
             ]
           },
           "StarboardSlat1": {
@@ -807,8 +809,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.01163,
-              0.03014
+              -0.02212,
+              0.0427
             ]
           },
           "PortSpoilerInb": {
@@ -892,8 +894,8 @@
       "enginesLabel": "4× GP7200 / Rolls-Royce Trent 900",
       "engineCount": 4,
       "meshOrigin": "FlightGear fgdata/AI/Aircraft/A380/Models/388.ac",
-      "vertices": 79266,
-      "triangles": 77289,
+      "vertices": 80630,
+      "triangles": 78849,
       "portWingtip": [
         2.2264,
         -0.0819,
@@ -1053,6 +1055,7 @@
         -1.9973
       ],
       "glbPath": "assets/meshes/glb/A388.glb",
+      "wmeshPath": "assets/meshes/wmesh/A388.wmesh",
       "whiteTexturePath": "assets/textures/white/A388_WHITE.png",
       "emissiveMapPath": "assets/textures/pbr/A388_EMISSIVE.png",
       "normalMapPath": "assets/textures/pbr/A388_NORMAL.png",
@@ -1137,72 +1140,72 @@
             "kind": "flap",
             "origin": [
               0.6166,
-              -0.23009,
-              0.0562
+              -0.26785,
+              0.03651
             ],
             "axis": [
-              0.95204,
-              0.16905,
-              -0.25504
+              0.94471,
+              0.20333,
+              -0.25726
             ],
             "fowlerVec": [
               0.0,
-              -0.03081,
-              -0.19007
+              -0.07549,
+              -0.19564
             ]
           },
           "PortFlapOutb": {
             "kind": "flap",
             "origin": [
               1.29319,
-              -0.15063,
-              -0.25396
+              -0.17424,
+              -0.26861
             ],
             "axis": [
-              0.86468,
-              0.07183,
-              -0.49716
+              0.86955,
+              0.0829,
+              -0.48683
             ],
             "fowlerVec": [
               0.0,
-              -0.0228,
-              -0.14066
+              -0.05586,
+              -0.14478
             ]
           },
           "StarboardFlapInb": {
             "kind": "flap",
             "origin": [
               -0.6166,
-              -0.23035,
-              0.0562
+              -0.26817,
+              0.03651
             ],
             "axis": [
-              0.95187,
-              -0.17008,
-              0.25499
+              0.94447,
+              -0.20454,
+              0.25719
             ],
             "fowlerVec": [
               0.0,
-              -0.03081,
-              -0.19007
+              -0.07549,
+              -0.19564
             ]
           },
           "StarboardFlapOutb": {
             "kind": "flap",
             "origin": [
               -1.29319,
-              -0.15056,
-              -0.25396
+              -0.17415,
+              -0.26861
             ],
             "axis": [
-              0.86467,
-              -0.07196,
-              0.49715
+              0.86954,
+              -0.0831,
+              0.48682
             ],
             "fowlerVec": [
               0.0,
-              -0.02296,
-              -0.14164
+              -0.05626,
+              -0.14579
             ]
           },
           "PortSlat0": {
@@ -1219,8 +1222,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.0265,
-              0.06868
+              -0.0504,
+              0.09729
             ]
           },
           "PortSlat1": {
@@ -1237,8 +1240,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.02149,
-              0.05568
+              -0.04086,
+              0.07888
             ]
           },
           "PortSlat2": {
@@ -1255,8 +1258,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.01359,
-              0.03523
+              -0.02585,
+              0.0499
             ]
           },
           "StarboardSlat0": {
@@ -1273,8 +1276,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.02656,
-              0.06885
+              -0.05052,
+              0.09753
             ]
           },
           "StarboardSlat1": {
@@ -1291,8 +1294,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.02162,
-              0.05603
+              -0.04111,
+              0.07936
             ]
           },
           "StarboardSlat2": {
@@ -1309,8 +1312,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.01366,
-              0.0354
+              -0.02598,
+              0.05015
             ]
           },
           "PortSpoilerInb": {
@@ -1394,8 +1397,8 @@
       "enginesLabel": "2× GE90-115B",
       "engineCount": 2,
       "meshOrigin": "FlightGear fgdata/AI/Aircraft/777/Models/77W.ac",
-      "vertices": 49691,
-      "triangles": 49811,
+      "vertices": 50315,
+      "triangles": 50563,
       "portWingtip": [
         1.9618,
         0.0428,
@@ -1523,6 +1526,7 @@
         -2.2717
       ],
       "glbPath": "assets/meshes/glb/B77W.glb",
+      "wmeshPath": "assets/meshes/wmesh/B77W.wmesh",
       "whiteTexturePath": "assets/textures/white/B77W_WHITE.png",
       "emissiveMapPath": "assets/textures/pbr/B77W_EMISSIVE.png",
       "normalMapPath": "assets/textures/pbr/B77W_NORMAL.png",
@@ -1614,72 +1618,72 @@
             "kind": "flap",
             "origin": [
               0.45171,
-              -0.13439,
-              -0.02715
+              -0.15127,
+              -0.04379
             ],
             "axis": [
-              0.98446,
-              0.15171,
-              0.0884
+              0.98577,
+              0.14909,
+              0.07762
             ],
             "fowlerVec": [
               0.0,
-              -0.02635,
-              -0.16256
+              -0.06456,
+              -0.16733
             ]
           },
           "PortFlapOutb": {
             "kind": "flap",
             "origin": [
               1.05918,
-              -0.05854,
-              -0.23664
+              -0.07034,
+              -0.24821
             ],
             "axis": [
-              0.8897,
-              0.10211,
-              -0.44497
+              0.89397,
+              0.11384,
+              -0.43344
             ],
             "fowlerVec": [
               0.0,
-              -0.01569,
-              -0.09681
+              -0.03845,
+              -0.09965
             ]
           },
           "StarboardFlapInb": {
             "kind": "flap",
             "origin": [
               -0.45171,
-              -0.13587,
-              -0.02698
+              -0.15266,
+              -0.04364
             ],
             "axis": [
-              0.98327,
-              -0.15874,
-              -0.08939
+              0.98473,
+              -0.15536,
+              -0.07853
             ],
             "fowlerVec": [
               0.0,
-              -0.02647,
-              -0.16331
+              -0.06486,
+              -0.1681
             ]
           },
           "StarboardFlapOutb": {
             "kind": "flap",
             "origin": [
               -1.05918,
-              -0.05867,
-              -0.23684
+              -0.07045,
+              -0.24838
             ],
             "axis": [
-              0.8898,
-              -0.10276,
-              0.44463
+              0.89404,
+              -0.11446,
+              0.43311
             ],
             "fowlerVec": [
               0.0,
-              -0.01569,
-              -0.09676
+              -0.03843,
+              -0.09959
             ]
           },
           "PortSlat0": {
@@ -1696,8 +1700,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.02178,
-              0.05645
+              -0.04142,
+              0.07996
             ]
           },
           "PortSlat1": {
@@ -1714,8 +1718,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.01179,
-              0.03056
+              -0.02242,
+              0.04329
             ]
           },
           "StarboardSlat0": {
@@ -1732,8 +1736,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.02189,
-              0.05673
+              -0.04163,
+              0.08037
             ]
           },
           "StarboardSlat1": {
@@ -1750,8 +1754,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.01168,
-              0.03027
+              -0.02221,
+              0.04288
             ]
           },
           "PortSpoilerInb": {
@@ -1835,8 +1839,8 @@
       "enginesLabel": "2× GEnx-1B / Trent 1000",
       "engineCount": 2,
       "meshOrigin": "FlightGear fgdata/AI/Aircraft/787/Models/789.ac",
-      "vertices": 41420,
-      "triangles": 41678,
+      "vertices": 42048,
+      "triangles": 42430,
       "portWingtip": [
         1.9215,
         0.0408,
@@ -1964,6 +1968,7 @@
         -2.2751
       ],
       "glbPath": "assets/meshes/glb/B789.glb",
+      "wmeshPath": "assets/meshes/wmesh/B789.wmesh",
       "whiteTexturePath": "assets/textures/white/B789_WHITE.png",
       "emissiveMapPath": "assets/textures/pbr/B789_EMISSIVE.png",
       "normalMapPath": "assets/textures/pbr/B789_NORMAL.png",
@@ -2062,72 +2067,72 @@
             "kind": "flap",
             "origin": [
               0.52258,
-              -0.14644,
-              0.00538
+              -0.18358,
+              -0.01238
             ],
             "axis": [
-              0.98915,
-              0.13739,
-              0.05206
+              0.98449,
+              0.1702,
+              0.04254
             ],
             "fowlerVec": [
               0.0,
-              -0.02795,
-              -0.17242
+              -0.06848,
+              -0.17747
             ]
           },
           "PortFlapOutb": {
             "kind": "flap",
             "origin": [
               1.18695,
-              -0.05639,
-              -0.23851
+              -0.07869,
+              -0.251
             ],
             "axis": [
-              0.86802,
-              0.11592,
-              -0.48281
+              0.87214,
+              0.1311,
+              -0.47136
             ],
             "fowlerVec": [
               0.0,
-              -0.01616,
-              -0.09971
+              -0.0396,
+              -0.10263
             ]
           },
           "StarboardFlapInb": {
             "kind": "flap",
             "origin": [
               -0.52258,
-              -0.14664,
-              0.00538
+              -0.18375,
+              -0.01238
             ],
             "axis": [
-              0.98907,
-              -0.13792,
-              -0.05206
+              0.98437,
+              -0.1709,
+              -0.04254
             ],
             "fowlerVec": [
               0.0,
-              -0.02783,
-              -0.1717
+              -0.06819,
+              -0.17673
             ]
           },
           "StarboardFlapOutb": {
             "kind": "flap",
             "origin": [
               -1.18695,
-              -0.05628,
-              -0.23851
+              -0.07773,
+              -0.251
             ],
             "axis": [
-              0.868,
-              -0.11608,
-              0.4828
+              0.87192,
+              -0.13297,
+              0.47124
             ],
             "fowlerVec": [
               0.0,
-              -0.01616,
-              -0.09971
+              -0.0396,
+              -0.10263
             ]
           },
           "PortSlat0": {
@@ -2144,8 +2149,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.023,
-              0.05962
+              -0.04375,
+              0.08445
             ]
           },
           "PortSlat1": {
@@ -2162,8 +2167,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.01236,
-              0.03204
+              -0.02351,
+              0.04539
             ]
           },
           "StarboardSlat0": {
@@ -2180,8 +2185,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.02293,
-              0.05942
+              -0.0436,
+              0.08417
             ]
           },
           "StarboardSlat1": {
@@ -2198,8 +2203,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.01244,
-              0.03224
+              -0.02366,
+              0.04567
             ]
           },
           "PortSpoilerInb": {
@@ -2283,8 +2288,8 @@
       "enginesLabel": "2× GEnx-1B64 / Trent 1000",
       "engineCount": 2,
       "meshOrigin": "FlightGear fgdata/AI/Aircraft/787/Models/788.ac",
-      "vertices": 39346,
-      "triangles": 39620,
+      "vertices": 39978,
+      "triangles": 40372,
       "portWingtip": [
         2.005,
         0.0437,
@@ -2412,6 +2417,7 @@
         -2.1389
       ],
       "glbPath": "assets/meshes/glb/B788.glb",
+      "wmeshPath": "assets/meshes/wmesh/B788.wmesh",
       "whiteTexturePath": "assets/textures/white/B788_WHITE.png",
       "emissiveMapPath": "assets/textures/pbr/B788_EMISSIVE.png",
       "normalMapPath": "assets/textures/pbr/B788_NORMAL.png",
@@ -2510,72 +2516,72 @@
             "kind": "flap",
             "origin": [
               0.54377,
-              -0.15181,
-              0.00165
+              -0.19055,
+              -0.0169
             ],
             "axis": [
-              0.98926,
-              0.13742,
-              0.04989
+              0.98455,
+              0.17035,
+              0.04058
             ],
             "fowlerVec": [
               0.0,
-              -0.0292,
-              -0.18013
+              -0.07154,
+              -0.18541
             ]
           },
           "PortFlapOutb": {
             "kind": "flap",
             "origin": [
               1.23819,
-              -0.05769,
-              -0.25309
+              -0.08087,
+              -0.26613
             ],
             "axis": [
-              0.86812,
-              0.11594,
-              -0.48263
+              0.87223,
+              0.13113,
+              -0.47118
             ],
             "fowlerVec": [
               0.0,
-              -0.01687,
-              -0.10406
+              -0.04133,
+              -0.10711
             ]
           },
           "StarboardFlapInb": {
             "kind": "flap",
             "origin": [
               -0.54377,
-              -0.15206,
-              0.00165
+              -0.19071,
+              -0.0169
             ],
             "axis": [
-              0.98922,
-              -0.1377,
-              -0.04989
+              0.98443,
+              -0.17102,
+              -0.04058
             ],
             "fowlerVec": [
               0.0,
-              -0.02908,
-              -0.17938
+              -0.07124,
+              -0.18463
             ]
           },
           "StarboardFlapOutb": {
             "kind": "flap",
             "origin": [
               -1.23819,
-              -0.05758,
-              -0.25309
+              -0.07987,
+              -0.26613
             ],
             "axis": [
-              0.8681,
-              -0.11611,
-              0.48262
+              0.87201,
+              -0.133,
+              0.47107
             ],
             "fowlerVec": [
               0.0,
-              -0.01687,
-              -0.10406
+              -0.04133,
+              -0.10711
             ]
           },
           "PortSlat0": {
@@ -2592,8 +2598,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.02404,
-              0.06231
+              -0.04572,
+              0.08827
             ]
           },
           "PortSlat1": {
@@ -2610,8 +2616,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.0129,
-              0.03343
+              -0.02453,
+              0.04736
             ]
           },
           "StarboardSlat0": {
@@ -2628,8 +2634,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.02396,
-              0.0621
+              -0.04557,
+              0.08797
             ]
           },
           "StarboardSlat1": {
@@ -2646,8 +2652,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.01298,
-              0.03364
+              -0.02469,
+              0.04765
             ]
           },
           "PortSpoilerInb": {
@@ -2731,8 +2737,8 @@
       "enginesLabel": "2× GEnx-1B76 / Trent 1000-TEN",
       "engineCount": 2,
       "meshOrigin": "FlightGear fgdata/AI/Aircraft/787/Models/789.ac",
-      "vertices": 41513,
-      "triangles": 41688,
+      "vertices": 42141,
+      "triangles": 42440,
       "portWingtip": [
         1.7676,
         0.0375,
@@ -2860,6 +2866,7 @@
         -2.2799
       ],
       "glbPath": "assets/meshes/glb/B78X.glb",
+      "wmeshPath": "assets/meshes/wmesh/B78X.wmesh",
       "whiteTexturePath": "assets/textures/white/B78X_WHITE.png",
       "emissiveMapPath": "assets/textures/pbr/B78X_EMISSIVE.png",
       "normalMapPath": "assets/textures/pbr/B78X_NORMAL.png",
@@ -2958,72 +2965,72 @@
             "kind": "flap",
             "origin": [
               0.48342,
-              -0.13439,
-              0.00527
+              -0.16864,
+              -0.01111
             ],
             "axis": [
-              0.98859,
-              0.13728,
-              0.06204
+              0.98416,
+              0.16963,
+              0.05156
             ],
             "fowlerVec": [
               0.0,
-              -0.02556,
-              -0.1577
+              -0.06263,
+              -0.16233
             ]
           },
           "PortFlapOutb": {
             "kind": "flap",
             "origin": [
               1.0924,
-              -0.05186,
-              -0.21959
+              -0.04702,
+              -0.23109
             ],
             "axis": [
-              0.86793,
-              0.11589,
-              -0.48297
+              0.87698,
+              0.07776,
+              -0.47419
             ],
             "fowlerVec": [
               0.0,
-              -0.01486,
-              -0.09167
+              -0.03641,
+              -0.09436
             ]
           },
           "StarboardFlapInb": {
             "kind": "flap",
             "origin": [
               -0.48342,
-              -0.13455,
-              0.00441
+              -0.16877,
+              -0.01188
             ],
             "axis": [
-              0.98877,
-              -0.13814,
-              -0.05706
+              0.98421,
+              -0.17061,
+              -0.04707
             ],
             "fowlerVec": [
               0.0,
-              -0.02554,
-              -0.15756
+              -0.06258,
+              -0.16218
             ]
           },
           "StarboardFlapOutb": {
             "kind": "flap",
             "origin": [
               -1.0924,
-              -0.05175,
-              -0.2186
+              -0.07185,
+              -0.23018
             ],
             "axis": [
-              0.86704,
-              -0.11592,
-              0.48456
+              0.87101,
+              -0.13323,
+              0.47286
             ],
             "fowlerVec": [
               0.0,
-              -0.0149,
-              -0.09193
+              -0.03651,
+              -0.09462
             ]
           },
           "PortSlat0": {
@@ -3040,8 +3047,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.02097,
-              0.05436
+              -0.03989,
+              0.077
             ]
           },
           "PortSlat1": {
@@ -3058,8 +3065,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.01138,
-              0.02949
+              -0.02164,
+              0.04178
             ]
           },
           "StarboardSlat0": {
@@ -3076,8 +3083,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.02103,
-              0.0545
+              -0.03999,
+              0.0772
             ]
           },
           "StarboardSlat1": {
@@ -3094,8 +3101,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.01133,
-              0.02935
+              -0.02154,
+              0.04158
             ]
           },
           "PortSpoilerInb": {
@@ -3179,8 +3186,8 @@
       "enginesLabel": "4× GEnx-2B67 (Chevron Nacelles)",
       "engineCount": 4,
       "meshOrigin": "FlightGear fgdata/AI/Aircraft/747/Models/74N.ac",
-      "vertices": 55196,
-      "triangles": 54118,
+      "vertices": 56556,
+      "triangles": 55678,
       "portWingtip": [
         2.0904,
         0.0079,
@@ -3340,6 +3347,7 @@
         -2.2202
       ],
       "glbPath": "assets/meshes/glb/B748.glb",
+      "wmeshPath": "assets/meshes/wmesh/B748.wmesh",
       "whiteTexturePath": "assets/textures/white/B748_WHITE.png",
       "emissiveMapPath": "assets/textures/pbr/B748_EMISSIVE.png",
       "normalMapPath": "assets/textures/pbr/B748_NORMAL.png",
@@ -3431,72 +3439,72 @@
             "kind": "flap",
             "origin": [
               0.51732,
-              -0.16498,
-              0.00972
+              -0.18943,
+              -0.00752
             ],
             "axis": [
-              0.94694,
-              0.12483,
-              -0.29617
+              0.94461,
+              0.13494,
+              -0.29917
             ],
             "fowlerVec": [
               0.0,
-              -0.02703,
-              -0.16674
+              -0.06622,
+              -0.17162
             ]
           },
           "PortFlapOutb": {
             "kind": "flap",
             "origin": [
               1.14056,
-              -0.09491,
-              -0.35201
+              -0.11101,
+              -0.36433
             ],
             "axis": [
-              0.80548,
-              0.08268,
-              -0.58683
+              0.81037,
+              0.09581,
+              -0.57803
             ],
             "fowlerVec": [
               0.0,
-              -0.01865,
-              -0.11506
+              -0.0457,
+              -0.11843
             ]
           },
           "StarboardFlapInb": {
             "kind": "flap",
             "origin": [
               -0.51732,
-              -0.16505,
-              0.00978
+              -0.18941,
+              -0.00747
             ],
             "axis": [
-              0.94699,
-              -0.12506,
-              0.29592
+              0.94472,
+              -0.13462,
+              0.29897
             ],
             "fowlerVec": [
               0.0,
-              -0.02703,
-              -0.16675
+              -0.06623,
+              -0.17164
             ]
           },
           "StarboardFlapOutb": {
             "kind": "flap",
             "origin": [
               -1.14056,
-              -0.09485,
-              -0.3519
+              -0.11106,
+              -0.36422
             ],
             "axis": [
-              0.80535,
-              -0.08286,
-              0.58698
+              0.81026,
+              -0.09589,
+              0.57817
             ],
             "fowlerVec": [
               0.0,
-              -0.01866,
-              -0.1151
+              -0.04572,
+              -0.11848
             ]
           },
           "PortSlat0": {
@@ -3513,8 +3521,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.02328,
-              0.06034
+              -0.04428,
+              0.08548
             ]
           },
           "PortSlat1": {
@@ -3531,8 +3539,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.01743,
-              0.04518
+              -0.03315,
+              0.064
             ]
           },
           "PortSlat2": {
@@ -3549,8 +3557,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.01064,
-              0.02757
+              -0.02023,
+              0.03906
             ]
           },
           "StarboardSlat0": {
@@ -3567,8 +3575,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.02323,
-              0.06019
+              -0.04417,
+              0.08527
             ]
           },
           "StarboardSlat1": {
@@ -3585,8 +3593,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.01743,
-              0.04518
+              -0.03315,
+              0.064
             ]
           },
           "StarboardSlat2": {
@@ -3603,8 +3611,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.0107,
-              0.02772
+              -0.02034,
+              0.03927
             ]
           },
           "PortSpoilerInb": {
@@ -3688,8 +3696,8 @@
       "enginesLabel": "4× PW4056 / CF6-80C2",
       "engineCount": 4,
       "meshOrigin": "FlightGear fgdata/AI/Aircraft/747/Models/744.ac",
-      "vertices": 80296,
-      "triangles": 74597,
+      "vertices": 81656,
+      "triangles": 76157,
       "portWingtip": [
         2.0754,
         -0.0725,
@@ -3849,6 +3857,7 @@
         -2.1883
       ],
       "glbPath": "assets/meshes/glb/B744.glb",
+      "wmeshPath": "assets/meshes/wmesh/B744.wmesh",
       "whiteTexturePath": "assets/textures/white/B744_WHITE.png",
       "emissiveMapPath": "assets/textures/pbr/B744_EMISSIVE.png",
       "normalMapPath": "assets/textures/pbr/B744_NORMAL.png",
@@ -3940,72 +3949,72 @@
             "kind": "flap",
             "origin": [
               0.5591,
-              -0.19957,
-              0.05788
+              -0.22694,
+              0.03864
             ],
             "axis": [
-              0.96183,
-              0.09096,
-              -0.2581
+              0.95896,
+              0.1083,
+              -0.26204
             ],
             "fowlerVec": [
               0.0,
-              -0.0295,
-              -0.18199
+              -0.07228,
+              -0.18733
             ]
           },
           "PortFlapOutb": {
             "kind": "flap",
             "origin": [
               1.19246,
-              -0.14178,
-              -0.2941
+              -0.15897,
+              -0.30811
             ],
             "axis": [
-              0.79898,
-              0.07114,
-              -0.59713
+              0.80475,
+              0.08354,
+              -0.5877
             ],
             "fowlerVec": [
               0.0,
-              -0.0195,
-              -0.12031
+              -0.04778,
+              -0.12383
             ]
           },
           "StarboardFlapInb": {
             "kind": "flap",
             "origin": [
               -0.5591,
-              -0.19965,
-              0.05788
+              -0.22704,
+              0.03864
             ],
             "axis": [
-              0.96186,
-              -0.09063,
-              0.2581
+              0.95899,
+              -0.10805,
+              0.26205
             ],
             "fowlerVec": [
               0.0,
-              -0.0295,
-              -0.18199
+              -0.07228,
+              -0.18733
             ]
           },
           "StarboardFlapOutb": {
             "kind": "flap",
             "origin": [
               -1.19246,
-              -0.14186,
-              -0.29409
+              -0.15915,
+              -0.30811
             ],
             "axis": [
-              0.79898,
-              -0.07132,
-              0.59712
+              0.80472,
+              -0.08413,
+              0.58767
             ],
             "fowlerVec": [
               0.0,
-              -0.0195,
-              -0.12031
+              -0.04778,
+              -0.12384
             ]
           },
           "PortSlat0": {
@@ -4022,8 +4031,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.02545,
-              0.06596
+              -0.0484,
+              0.09343
             ]
           },
           "PortSlat1": {
@@ -4040,8 +4049,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.01898,
-              0.04918
+              -0.03609,
+              0.06967
             ]
           },
           "PortSlat2": {
@@ -4058,8 +4067,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.01225,
-              0.03174
+              -0.02329,
+              0.04496
             ]
           },
           "StarboardSlat0": {
@@ -4076,8 +4085,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.02549,
-              0.06607
+              -0.04848,
+              0.09359
             ]
           },
           "StarboardSlat1": {
@@ -4094,8 +4103,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.01898,
-              0.04918
+              -0.03609,
+              0.06967
             ]
           },
           "StarboardSlat2": {
@@ -4112,8 +4121,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.01221,
-              0.03163
+              -0.02321,
+              0.04481
             ]
           },
           "PortSpoilerInb": {
@@ -4197,8 +4206,8 @@
       "enginesLabel": "2× Rolls-Royce Trent 7000",
       "engineCount": 2,
       "meshOrigin": "FlightGear fgdata/AI/Aircraft/339/Models/339.ac",
-      "vertices": 43874,
-      "triangles": 43946,
+      "vertices": 44502,
+      "triangles": 44698,
       "portWingtip": [
         2.1839,
         0.0366,
@@ -4326,6 +4335,7 @@
         -2.2459
       ],
       "glbPath": "assets/meshes/glb/A339.glb",
+      "wmeshPath": "assets/meshes/wmesh/A339.wmesh",
       "whiteTexturePath": "assets/textures/white/A339_WHITE.png",
       "emissiveMapPath": "assets/textures/pbr/A339_EMISSIVE.png",
       "normalMapPath": "assets/textures/pbr/A339_NORMAL.png",
@@ -4410,72 +4420,72 @@
             "kind": "flap",
             "origin": [
               0.49312,
-              -0.12486,
-              0.02735
+              -0.13724,
+              0.0111
             ],
             "axis": [
-              0.98977,
-              0.13909,
-              -0.03173
+              0.9884,
+              0.1459,
+              -0.0421
             ],
             "fowlerVec": [
               0.0,
-              -0.02533,
-              -0.15624
+              -0.06205,
+              -0.16082
             ]
           },
           "PortFlapOutb": {
             "kind": "flap",
             "origin": [
               1.20024,
-              -0.05164,
-              -0.23501
+              -0.05971,
+              -0.24694
             ],
             "axis": [
-              0.89271,
-              0.08154,
-              -0.44319
+              0.8968,
+              0.08757,
+              -0.43369
             ],
             "fowlerVec": [
               0.0,
-              -0.0166,
-              -0.1024
+              -0.04067,
+              -0.1054
             ]
           },
           "StarboardFlapInb": {
             "kind": "flap",
             "origin": [
               -0.49312,
-              -0.12484,
-              0.02858
+              -0.13735,
+              0.01221
             ],
             "axis": [
-              0.98995,
-              -0.13926,
-              0.0247
+              0.98874,
+              -0.14533,
+              0.03574
             ],
             "fowlerVec": [
               0.0,
-              -0.02535,
-              -0.15637
+              -0.06211,
+              -0.16096
             ]
           },
           "StarboardFlapOutb": {
             "kind": "flap",
             "origin": [
               -1.20024,
-              -0.05162,
-              -0.23645
+              -0.05976,
+              -0.24824
             ],
             "axis": [
-              0.89371,
-              -0.08158,
-              0.44117
+              0.89768,
+              -0.08773,
+              0.43182
             ],
             "fowlerVec": [
               0.0,
-              -0.01654,
-              -0.10203
+              -0.04052,
+              -0.10502
             ]
           },
           "PortSlat0": {
@@ -4492,8 +4502,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.02083,
-              0.05399
+              -0.03962,
+              0.07649
             ]
           },
           "PortSlat1": {
@@ -4510,8 +4520,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.01211,
-              0.03138
+              -0.02303,
+              0.04445
             ]
           },
           "StarboardSlat0": {
@@ -4528,8 +4538,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.02077,
-              0.05383
+              -0.0395,
+              0.07625
             ]
           },
           "StarboardSlat1": {
@@ -4546,8 +4556,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.01217,
-              0.03155
+              -0.02315,
+              0.04469
             ]
           },
           "PortSpoilerInb": {
@@ -4631,8 +4641,8 @@
       "enginesLabel": "2× Rolls-Royce Trent 772B",
       "engineCount": 2,
       "meshOrigin": "FlightGear fgdata/AI/Aircraft/A333/Models/A333.ac",
-      "vertices": 45514,
-      "triangles": 42970,
+      "vertices": 46142,
+      "triangles": 43722,
       "portWingtip": [
         2.0795,
         0.0124,
@@ -4760,6 +4770,7 @@
         -2.2918
       ],
       "glbPath": "assets/meshes/glb/A333.glb",
+      "wmeshPath": "assets/meshes/wmesh/A333.wmesh",
       "whiteTexturePath": "assets/textures/white/A333_WHITE.png",
       "emissiveMapPath": "assets/textures/pbr/A333_EMISSIVE.png",
       "normalMapPath": "assets/textures/pbr/A333_NORMAL.png",
@@ -4844,72 +4855,72 @@
             "kind": "flap",
             "origin": [
               0.48822,
-              -0.15597,
-              0.10858
+              -0.17204,
+              0.09441
             ],
             "axis": [
-              0.99067,
-              0.12981,
-              -0.04145
+              0.98948,
+              0.13752,
+              -0.04502
             ],
             "fowlerVec": [
               0.0,
-              -0.02249,
-              -0.13874
+              -0.0551,
+              -0.1428
             ]
           },
           "PortFlapOutb": {
             "kind": "flap",
             "origin": [
               1.12492,
-              -0.08515,
-              -0.15605
+              -0.09416,
+              -0.16401
             ],
             "axis": [
-              0.91264,
-              0.09394,
-              -0.39782
+              0.91384,
+              0.09764,
+              -0.39416
             ],
             "fowlerVec": [
               0.0,
-              -0.01512,
-              -0.09326
+              -0.03704,
+              -0.096
             ]
           },
           "StarboardFlapInb": {
             "kind": "flap",
             "origin": [
               -0.48822,
-              -0.15597,
-              0.10859
+              -0.17204,
+              0.09442
             ],
             "axis": [
-              0.99067,
-              -0.12981,
-              0.0414
+              0.98948,
+              -0.13751,
+              0.04497
             ],
             "fowlerVec": [
               0.0,
-              -0.02249,
-              -0.13874
+              -0.0551,
+              -0.14281
             ]
           },
           "StarboardFlapOutb": {
             "kind": "flap",
             "origin": [
               -1.12492,
-              -0.08515,
-              -0.15605
+              -0.09416,
+              -0.16401
             ],
             "axis": [
-              0.91264,
-              -0.09394,
-              0.39782
+              0.91384,
+              -0.09764,
+              0.39416
             ],
             "fowlerVec": [
               0.0,
-              -0.01512,
-              -0.09326
+              -0.03704,
+              -0.096
             ]
           },
           "PortSlat0": {
@@ -4926,8 +4937,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.01869,
-              0.04844
+              -0.03555,
+              0.06862
             ]
           },
           "PortSlat1": {
@@ -4944,8 +4955,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.01107,
-              0.02869
+              -0.02105,
+              0.04064
             ]
           },
           "StarboardSlat0": {
@@ -4962,8 +4973,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.01869,
-              0.04844
+              -0.03555,
+              0.06862
             ]
           },
           "StarboardSlat1": {
@@ -4980,8 +4991,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.01107,
-              0.02869
+              -0.02105,
+              0.04064
             ]
           },
           "PortSpoilerInb": {
@@ -5065,8 +5076,8 @@
       "enginesLabel": "2× Rolls-Royce Trent 772 / CF6-80E1",
       "engineCount": 2,
       "meshOrigin": "FlightGear fgdata/AI/Aircraft/A332/Models/A332.ac",
-      "vertices": 44386,
-      "triangles": 41850,
+      "vertices": 44808,
+      "triangles": 42402,
       "portWingtip": [
         2.2531,
         0.0138,
@@ -5194,6 +5205,7 @@
         -2.2777
       ],
       "glbPath": "assets/meshes/glb/A332.glb",
+      "wmeshPath": "assets/meshes/wmesh/A332.wmesh",
       "whiteTexturePath": "assets/textures/white/A332_WHITE.png",
       "emissiveMapPath": "assets/textures/pbr/A332_EMISSIVE.png",
       "normalMapPath": "assets/textures/pbr/A332_NORMAL.png",
@@ -5278,72 +5290,72 @@
             "kind": "flap",
             "origin": [
               0.52609,
-              -0.16889,
-              0.05819
+              -0.18629,
+              0.04265
             ],
             "axis": [
-              0.9909,
-              0.12978,
-              -0.03567
+              0.98979,
+              0.13691,
+              -0.03972
             ],
             "fowlerVec": [
               0.0,
-              -0.0245,
-              -0.15111
+              -0.06001,
+              -0.15554
             ]
           },
           "PortFlapOutb": {
             "kind": "flap",
             "origin": [
               1.21814,
-              -0.09179,
-              -0.23003
+              -0.10137,
+              -0.23865
             ],
             "axis": [
-              0.91264,
-              0.09394,
-              -0.39782
+              0.91384,
+              0.09764,
+              -0.39416
             ],
             "fowlerVec": [
               0.0,
-              -0.01637,
-              -0.10098
+              -0.04011,
+              -0.10394
             ]
           },
           "StarboardFlapInb": {
             "kind": "flap",
             "origin": [
               -0.52609,
-              -0.16889,
-              0.05819
+              -0.18629,
+              0.04265
             ],
             "axis": [
-              0.9909,
-              -0.12978,
-              0.03566
+              0.98979,
+              -0.13691,
+              0.03972
             ],
             "fowlerVec": [
               0.0,
-              -0.0245,
-              -0.15111
+              -0.06001,
+              -0.15554
             ]
           },
           "StarboardFlapOutb": {
             "kind": "flap",
             "origin": [
               -1.21814,
-              -0.09179,
-              -0.23003
+              -0.10137,
+              -0.23865
             ],
             "axis": [
-              0.91264,
-              -0.09394,
-              0.39782
+              0.91384,
+              -0.09764,
+              0.39416
             ],
             "fowlerVec": [
               0.0,
-              -0.01637,
-              -0.10098
+              -0.04011,
+              -0.10394
             ]
           },
           "PortSlat0": {
@@ -5360,8 +5372,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.02034,
-              0.05271
+              -0.03868,
+              0.07467
             ]
           },
           "PortSlat1": {
@@ -5378,8 +5390,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.01199,
-              0.03108
+              -0.02281,
+              0.04403
             ]
           },
           "StarboardSlat0": {
@@ -5396,8 +5408,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.02034,
-              0.05271
+              -0.03868,
+              0.07467
             ]
           },
           "StarboardSlat1": {
@@ -5414,8 +5426,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.01199,
-              0.03108
+              -0.02281,
+              0.04403
             ]
           },
           "PortSpoilerInb": {
@@ -5499,8 +5511,8 @@
       "enginesLabel": "4× Rolls-Royce Trent 556",
       "engineCount": 4,
       "meshOrigin": "FlightGear fgdata/AI/Aircraft/A346/Models/A346.ac",
-      "vertices": 62549,
-      "triangles": 54458,
+      "vertices": 63909,
+      "triangles": 56018,
       "portWingtip": [
         1.7673,
         0.0111,
@@ -5660,6 +5672,7 @@
         -2.2977
       ],
       "glbPath": "assets/meshes/glb/A346.glb",
+      "wmeshPath": "assets/meshes/wmesh/A346.wmesh",
       "whiteTexturePath": "assets/textures/white/A346_WHITE.png",
       "emissiveMapPath": "assets/textures/pbr/A346_EMISSIVE.png",
       "normalMapPath": "assets/textures/pbr/A346_NORMAL.png",
@@ -5744,72 +5757,72 @@
             "kind": "flap",
             "origin": [
               0.41975,
-              -0.13168,
-              0.10797
+              -0.14738,
+              0.09391
             ],
             "axis": [
-              0.98215,
-              0.12565,
-              0.13999
+              0.98553,
+              0.11984,
+              0.11988
             ],
             "fowlerVec": [
               0.0,
-              -0.02129,
-              -0.13135
+              -0.05217,
+              -0.1352
             ]
           },
           "PortFlapOutb": {
             "kind": "flap",
             "origin": [
               0.95677,
-              -0.07252,
-              -0.09419
+              -0.0841,
+              -0.10515
             ],
             "axis": [
-              0.87116,
-              0.09139,
-              -0.48241
+              0.87583,
+              0.10353,
+              -0.47138
             ],
             "fowlerVec": [
               0.0,
-              -0.01611,
-              -0.09939
+              -0.03947,
+              -0.1023
             ]
           },
           "StarboardFlapInb": {
             "kind": "flap",
             "origin": [
               -0.41975,
-              -0.13168,
-              0.10798
+              -0.14738,
+              0.09391
             ],
             "axis": [
-              0.98215,
-              -0.12565,
-              -0.13999
+              0.98553,
+              -0.11984,
+              -0.11988
             ],
             "fowlerVec": [
               0.0,
-              -0.02129,
-              -0.13135
+              -0.05217,
+              -0.1352
             ]
           },
           "StarboardFlapOutb": {
             "kind": "flap",
             "origin": [
               -0.95677,
-              -0.07252,
-              -0.09419
+              -0.0841,
+              -0.10515
             ],
             "axis": [
-              0.87116,
-              -0.09139,
-              0.48241
+              0.87583,
+              -0.10353,
+              0.47138
             ],
             "fowlerVec": [
               0.0,
-              -0.01611,
-              -0.09939
+              -0.03947,
+              -0.1023
             ]
           },
           "PortSlat0": {
@@ -5826,8 +5839,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.01696,
-              0.04395
+              -0.03225,
+              0.06225
             ]
           },
           "PortSlat1": {
@@ -5844,8 +5857,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.01451,
-              0.03762
+              -0.0276,
+              0.05329
             ]
           },
           "PortSlat2": {
@@ -5862,8 +5875,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.0088,
-              0.02281
+              -0.01674,
+              0.03231
             ]
           },
           "StarboardSlat0": {
@@ -5880,8 +5893,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.01696,
-              0.04395
+              -0.03225,
+              0.06225
             ]
           },
           "StarboardSlat1": {
@@ -5898,8 +5911,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.01451,
-              0.03762
+              -0.0276,
+              0.05329
             ]
           },
           "StarboardSlat2": {
@@ -5916,8 +5929,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.0088,
-              0.02281
+              -0.01674,
+              0.03231
             ]
           },
           "PortSpoilerInb": {
@@ -6001,8 +6014,8 @@
       "enginesLabel": "2× CF6-80C2B7F",
       "engineCount": 2,
       "meshOrigin": "FlightGear fgdata/AI/Aircraft/767/Models/76W.ac",
-      "vertices": 46808,
-      "triangles": 45674,
+      "vertices": 47335,
+      "triangles": 46326,
       "portWingtip": [
         2.021,
         -0.0324,
@@ -6130,6 +6143,7 @@
         -2.2222
       ],
       "glbPath": "assets/meshes/glb/B763.glb",
+      "wmeshPath": "assets/meshes/wmesh/B763.wmesh",
       "whiteTexturePath": "assets/textures/white/B763_WHITE.png",
       "emissiveMapPath": "assets/textures/pbr/B763_EMISSIVE.png",
       "normalMapPath": "assets/textures/pbr/B763_NORMAL.png",
@@ -6221,72 +6235,72 @@
             "kind": "flap",
             "origin": [
               0.49342,
-              -0.20254,
-              0.00286
+              -0.2323,
+              -0.01455
             ],
             "axis": [
-              0.99312,
-              0.11612,
-              -0.01543
+              0.98904,
+              0.1455,
+              -0.02515
             ],
             "fowlerVec": [
               0.0,
-              -0.02776,
-              -0.17127
+              -0.06802,
+              -0.17629
             ]
           },
           "PortFlapOutb": {
             "kind": "flap",
             "origin": [
               1.13024,
-              -0.13498,
-              -0.23198
+              -0.15264,
+              -0.24458
             ],
             "axis": [
-              0.88819,
-              0.09025,
-              -0.45053
+              0.89221,
+              0.10369,
+              -0.43955
             ],
             "fowlerVec": [
               0.0,
-              -0.01764,
-              -0.1088
+              -0.04321,
+              -0.11199
             ]
           },
           "StarboardFlapInb": {
             "kind": "flap",
             "origin": [
               -0.49342,
-              -0.20305,
-              0.00286
+              -0.23276,
+              -0.01455
             ],
             "axis": [
-              0.99281,
-              -0.11871,
-              0.01542
+              0.98862,
+              -0.14831,
+              0.02514
             ],
             "fowlerVec": [
               0.0,
-              -0.02776,
-              -0.17127
+              -0.06802,
+              -0.17629
             ]
           },
           "StarboardFlapOutb": {
             "kind": "flap",
             "origin": [
               -1.13024,
-              -0.13502,
-              -0.23198
+              -0.15265,
+              -0.24458
             ],
             "axis": [
-              0.88818,
-              -0.09034,
-              0.45052
+              0.89221,
+              -0.10371,
+              0.43955
             ],
             "fowlerVec": [
               0.0,
-              -0.01764,
-              -0.1088
+              -0.04321,
+              -0.11199
             ]
           },
           "PortSlat0": {
@@ -6303,8 +6317,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.02308,
-              0.05981
+              -0.04389,
+              0.08473
             ]
           },
           "PortSlat1": {
@@ -6321,8 +6335,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.01352,
-              0.03503
+              -0.02571,
+              0.04963
             ]
           },
           "StarboardSlat0": {
@@ -6339,8 +6353,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.02313,
-              0.05996
+              -0.044,
+              0.08493
             ]
           },
           "StarboardSlat1": {
@@ -6357,8 +6371,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.01346,
-              0.03489
+              -0.0256,
+              0.04942
             ]
           },
           "PortSpoilerInb": {
@@ -6442,8 +6456,8 @@
       "enginesLabel": "2× Rolls-Royce RB211-535E4",
       "engineCount": 2,
       "meshOrigin": "FlightGear fgdata/AI/Aircraft/757/Models/757-200.ac",
-      "vertices": 40835,
-      "triangles": 38373,
+      "vertices": 41467,
+      "triangles": 39125,
       "portWingtip": [
         1.8709,
         -0.0653,
@@ -6571,6 +6585,7 @@
         -2.3126
       ],
       "glbPath": "assets/meshes/glb/B752.glb",
+      "wmeshPath": "assets/meshes/wmesh/B752.wmesh",
       "whiteTexturePath": "assets/textures/white/B752_WHITE.png",
       "emissiveMapPath": "assets/textures/pbr/B752_EMISSIVE.png",
       "normalMapPath": "assets/textures/pbr/B752_NORMAL.png",
@@ -6662,72 +6677,72 @@
             "kind": "flap",
             "origin": [
               0.44562,
-              -0.15532,
-              -0.08174
+              -0.17461,
+              -0.09839
             ],
             "axis": [
-              0.99648,
-              0.03805,
-              0.07475
+              0.99748,
+              0.02184,
+              0.06752
             ],
             "fowlerVec": [
               0.0,
-              -0.0261,
-              -0.16099
+              -0.06394,
+              -0.16571
             ]
           },
           "PortFlapOutb": {
             "kind": "flap",
             "origin": [
               1.04367,
-              -0.12283,
-              -0.21301
+              -0.13836,
+              -0.22516
             ],
             "axis": [
-              0.93703,
-              0.05756,
-              -0.34447
+              0.94054,
+              0.0742,
+              -0.33149
             ],
             "fowlerVec": [
               0.0,
-              -0.01687,
-              -0.10405
+              -0.04132,
+              -0.1071
             ]
           },
           "StarboardFlapInb": {
             "kind": "flap",
             "origin": [
               -0.44562,
-              -0.15538,
-              -0.08166
+              -0.17466,
+              -0.09832
             ],
             "axis": [
-              0.99652,
-              -0.03797,
-              -0.07423
+              0.99751,
+              -0.02176,
+              -0.06704
             ],
             "fowlerVec": [
               0.0,
-              -0.02603,
-              -0.16056
+              -0.06377,
+              -0.16527
             ]
           },
           "StarboardFlapOutb": {
             "kind": "flap",
             "origin": [
               -1.04367,
-              -0.12289,
-              -0.21279
+              -0.13844,
+              -0.22495
             ],
             "axis": [
-              0.93719,
-              -0.05759,
-              0.34403
+              0.94069,
+              -0.07418,
+              0.33105
             ],
             "fowlerVec": [
               0.0,
-              -0.01688,
-              -0.10413
+              -0.04136,
+              -0.10719
             ]
           },
           "PortSlat0": {
@@ -6744,8 +6759,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.02278,
-              0.05903
+              -0.04332,
+              0.08362
             ]
           },
           "PortSlat1": {
@@ -6762,8 +6777,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.01311,
-              0.03397
+              -0.02493,
+              0.04812
             ]
           },
           "StarboardSlat0": {
@@ -6780,8 +6795,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.0228,
-              0.05908
+              -0.04335,
+              0.08369
             ]
           },
           "StarboardSlat1": {
@@ -6798,8 +6813,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.01312,
-              0.034
+              -0.02495,
+              0.04816
             ]
           },
           "PortSpoilerInb": {
@@ -6883,8 +6898,8 @@
       "enginesLabel": "2× CFM LEAP-1C",
       "engineCount": 2,
       "meshOrigin": "FlightGear fgdata/AI/Aircraft/220/Models/223.ac",
-      "vertices": 34488,
-      "triangles": 34342,
+      "vertices": 35116,
+      "triangles": 35094,
       "portWingtip": [
         1.9231,
         0.0085,
@@ -7012,6 +7027,7 @@
         -2.335
       ],
       "glbPath": "assets/meshes/glb/C919.glb",
+      "wmeshPath": "assets/meshes/wmesh/C919.wmesh",
       "whiteTexturePath": "assets/textures/white/C919_WHITE.png",
       "emissiveMapPath": "assets/textures/pbr/C919_EMISSIVE.png",
       "normalMapPath": "assets/textures/pbr/C919_NORMAL.png",
@@ -7096,72 +7112,72 @@
             "kind": "flap",
             "origin": [
               0.46989,
-              -0.15407,
-              0.1338
+              -0.1767,
+              0.11867
             ],
             "axis": [
-              0.95989,
-              0.24529,
-              0.13581
+              0.92938,
+              0.34932,
+              0.11926
             ],
             "fowlerVec": [
               0.0,
-              -0.02319,
-              -0.14307
+              -0.05682,
+              -0.14726
             ]
           },
           "PortFlapOutb": {
             "kind": "flap",
             "origin": [
               1.09356,
-              -0.07246,
-              -0.04431
+              -0.08115,
+              -0.05559
             ],
             "axis": [
-              0.90373,
-              0.07567,
-              -0.42136
+              0.90924,
+              0.06455,
+              -0.41123
             ],
             "fowlerVec": [
               0.0,
-              -0.01465,
-              -0.09035
+              -0.03588,
+              -0.093
             ]
           },
           "StarboardFlapInb": {
             "kind": "flap",
             "origin": [
               -0.46989,
-              -0.15449,
-              0.13395
+              -0.17696,
+              0.11881
             ],
             "axis": [
-              0.95933,
-              -0.24702,
-              -0.13663
+              0.92882,
+              -0.35058,
+              -0.11998
             ],
             "fowlerVec": [
               0.0,
-              -0.02334,
-              -0.14395
+              -0.05717,
+              -0.14817
             ]
           },
           "StarboardFlapOutb": {
             "kind": "flap",
             "origin": [
               -1.09356,
-              -0.07229,
-              -0.04449
+              -0.08111,
+              -0.05575
             ],
             "axis": [
-              0.90388,
-              -0.07553,
-              0.42106
+              0.90936,
+              -0.06463,
+              0.41095
             ],
             "fowlerVec": [
               0.0,
-              -0.01464,
-              -0.0903
+              -0.03586,
+              -0.09295
             ]
           },
           "PortSlat0": {
@@ -7178,8 +7194,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.01889,
-              0.04896
+              -0.03593,
+              0.06935
             ]
           },
           "PortSlat1": {
@@ -7196,8 +7212,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.01157,
-              0.02998
+              -0.022,
+              0.04247
             ]
           },
           "StarboardSlat0": {
@@ -7214,8 +7230,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.01904,
-              0.04934
+              -0.03621,
+              0.06989
             ]
           },
           "StarboardSlat1": {
@@ -7232,8 +7248,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.01147,
-              0.02974
+              -0.02182,
+              0.04212
             ]
           },
           "PortSpoilerInb": {
@@ -7317,8 +7333,8 @@
       "enginesLabel": "2× CFM LEAP-1A / IAE V2533",
       "engineCount": 2,
       "meshOrigin": "FlightGear fgdata/AI/Aircraft/A321/Models/A321.ac",
-      "vertices": 37108,
-      "triangles": 33754,
+      "vertices": 37736,
+      "triangles": 34506,
       "portWingtip": [
         1.7256,
         -0.0021,
@@ -7446,6 +7462,7 @@
         -2.335
       ],
       "glbPath": "assets/meshes/glb/A321.glb",
+      "wmeshPath": "assets/meshes/wmesh/A321.wmesh",
       "whiteTexturePath": "assets/textures/white/A321_WHITE.png",
       "emissiveMapPath": "assets/textures/pbr/A321_EMISSIVE.png",
       "normalMapPath": "assets/textures/pbr/A321_NORMAL.png",
@@ -7530,72 +7547,72 @@
             "kind": "flap",
             "origin": [
               0.44297,
-              -0.13131,
-              0.04421
+              -0.1512,
+              0.03088
             ],
             "axis": [
-              0.98579,
-              0.12063,
-              0.11688
+              0.98866,
+              0.10606,
+              0.10632
             ],
             "fowlerVec": [
               0.0,
-              -0.02008,
-              -0.12385
+              -0.04919,
+              -0.12748
             ]
           },
           "PortFlapOutb": {
             "kind": "flap",
             "origin": [
               0.95651,
-              -0.07699,
-              -0.09131
+              -0.09285,
+              -0.10148
             ],
             "axis": [
-              0.90716,
-              0.08829,
-              -0.41142
+              0.91053,
+              0.10593,
+              -0.39965
             ],
             "fowlerVec": [
               0.0,
-              -0.01345,
-              -0.08299
+              -0.03296,
+              -0.08543
             ]
           },
           "StarboardFlapInb": {
             "kind": "flap",
             "origin": [
               -0.44297,
-              -0.13131,
-              0.04421
+              -0.1512,
+              0.03088
             ],
             "axis": [
-              0.98579,
-              -0.12063,
-              -0.11688
+              0.98866,
+              -0.10606,
+              -0.10632
             ],
             "fowlerVec": [
               0.0,
-              -0.02008,
-              -0.12385
+              -0.04919,
+              -0.12748
             ]
           },
           "StarboardFlapOutb": {
             "kind": "flap",
             "origin": [
               -0.95651,
-              -0.07699,
-              -0.09131
+              -0.09285,
+              -0.10148
             ],
             "axis": [
-              0.90716,
-              -0.08829,
-              0.41142
+              0.91053,
+              -0.10593,
+              0.39965
             ],
             "fowlerVec": [
               0.0,
-              -0.01345,
-              -0.08299
+              -0.03296,
+              -0.08543
             ]
           },
           "PortSlat0": {
@@ -7612,8 +7629,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.01599,
-              0.04145
+              -0.03041,
+              0.05871
             ]
           },
           "PortSlat1": {
@@ -7630,8 +7647,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.00919,
-              0.0238
+              -0.01747,
+              0.03372
             ]
           },
           "StarboardSlat0": {
@@ -7648,8 +7665,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.01599,
-              0.04145
+              -0.03041,
+              0.05871
             ]
           },
           "StarboardSlat1": {
@@ -7666,8 +7683,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.00919,
-              0.0238
+              -0.01747,
+              0.03372
             ]
           },
           "PortSpoilerInb": {
@@ -7751,8 +7768,8 @@
       "enginesLabel": "2× CFM LEAP-1A / CFM56-5B",
       "engineCount": 2,
       "meshOrigin": "FlightGear fgdata/AI/Aircraft/A320/Models/A320.ac",
-      "vertices": 34607,
-      "triangles": 31438,
+      "vertices": 35239,
+      "triangles": 32190,
       "portWingtip": [
         2.0423,
         -0.0024,
@@ -7880,6 +7897,7 @@
         -2.335
       ],
       "glbPath": "assets/meshes/glb/A320.glb",
+      "wmeshPath": "assets/meshes/wmesh/A320.wmesh",
       "whiteTexturePath": "assets/textures/white/A320_WHITE.png",
       "emissiveMapPath": "assets/textures/pbr/A320_EMISSIVE.png",
       "normalMapPath": "assets/textures/pbr/A320_NORMAL.png",
@@ -7964,72 +7982,72 @@
             "kind": "flap",
             "origin": [
               0.51981,
-              -0.15581,
-              0.16191
+              -0.17904,
+              0.14605
             ],
             "axis": [
-              0.98652,
-              0.12075,
-              0.11043
+              0.98918,
+              0.10691,
+              0.10043
             ],
             "fowlerVec": [
               0.0,
-              -0.0237,
-              -0.14617
+              -0.05805,
+              -0.15046
             ]
           },
           "PortFlapOutb": {
             "kind": "flap",
             "origin": [
               1.13073,
-              -0.09113,
-              0.00064
+              -0.10951,
+              -0.0114
             ],
             "axis": [
-              0.90766,
-              0.0884,
-              -0.4103
+              0.911,
+              0.10602,
+              -0.39855
             ],
             "fowlerVec": [
               0.0,
-              -0.01589,
-              -0.09802
+              -0.03893,
+              -0.10089
             ]
           },
           "StarboardFlapInb": {
             "kind": "flap",
             "origin": [
               -0.51981,
-              -0.15581,
-              0.16191
+              -0.17904,
+              0.14605
             ],
             "axis": [
-              0.98652,
-              -0.12075,
-              -0.11043
+              0.98918,
+              -0.10691,
+              -0.10043
             ],
             "fowlerVec": [
               0.0,
-              -0.0237,
-              -0.14617
+              -0.05805,
+              -0.15046
             ]
           },
           "StarboardFlapOutb": {
             "kind": "flap",
             "origin": [
               -1.13073,
-              -0.09113,
-              0.00064
+              -0.10951,
+              -0.0114
             ],
             "axis": [
-              0.90766,
-              -0.0884,
-              0.4103
+              0.911,
+              -0.10602,
+              0.39855
             ],
             "fowlerVec": [
               0.0,
-              -0.01589,
-              -0.09802
+              -0.03893,
+              -0.10089
             ]
           },
           "PortSlat0": {
@@ -8046,8 +8064,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.01906,
-              0.0494
+              -0.03625,
+              0.06997
             ]
           },
           "PortSlat1": {
@@ -8064,8 +8082,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.01087,
-              0.02817
+              -0.02068,
+              0.03991
             ]
           },
           "StarboardSlat0": {
@@ -8082,8 +8100,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.01906,
-              0.0494
+              -0.03625,
+              0.06997
             ]
           },
           "StarboardSlat1": {
@@ -8100,8 +8118,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.01087,
-              0.02817
+              -0.02068,
+              0.03991
             ]
           },
           "PortSpoilerInb": {
@@ -8185,8 +8203,8 @@
       "enginesLabel": "2× CFM56-5B / IAE V2524",
       "engineCount": 2,
       "meshOrigin": "FlightGear fgdata/AI/Aircraft/A319/Models/A319.ac",
-      "vertices": 33872,
-      "triangles": 30720,
+      "vertices": 34504,
+      "triangles": 31472,
       "portWingtip": [
         2.2698,
         -0.0027,
@@ -8314,6 +8332,7 @@
         -2.3328
       ],
       "glbPath": "assets/meshes/glb/A319.glb",
+      "wmeshPath": "assets/meshes/wmesh/A319.wmesh",
       "whiteTexturePath": "assets/textures/white/A319_WHITE.png",
       "emissiveMapPath": "assets/textures/pbr/A319_EMISSIVE.png",
       "normalMapPath": "assets/textures/pbr/A319_NORMAL.png",
@@ -8398,72 +8417,72 @@
             "kind": "flap",
             "origin": [
               0.57511,
-              -0.17342,
-              0.14637
+              -0.1992,
+              0.12857
             ],
             "axis": [
-              0.98617,
-              0.12068,
-              0.11361
+              0.98893,
+              0.10648,
+              0.10333
             ],
             "fowlerVec": [
               0.0,
-              -0.02763,
-              -0.17041
+              -0.06768,
+              -0.17541
             ]
           },
           "PortFlapOutb": {
             "kind": "flap",
             "origin": [
               1.25599,
-              -0.10128,
-              -0.03476
+              -0.12147,
+              -0.04815
             ],
             "axis": [
-              0.9079,
-              0.08845,
-              -0.40975
+              0.91123,
+              0.10606,
+              -0.39801
             ],
             "fowlerVec": [
               0.0,
-              -0.01766,
-              -0.10897
+              -0.04328,
+              -0.11216
             ]
           },
           "StarboardFlapInb": {
             "kind": "flap",
             "origin": [
               -0.57511,
-              -0.17342,
-              0.14637
+              -0.1992,
+              0.12857
             ],
             "axis": [
-              0.98617,
-              -0.12068,
-              -0.11361
+              0.98893,
+              -0.10648,
+              -0.10333
             ],
             "fowlerVec": [
               0.0,
-              -0.02763,
-              -0.17041
+              -0.06768,
+              -0.17541
             ]
           },
           "StarboardFlapOutb": {
             "kind": "flap",
             "origin": [
               -1.25599,
-              -0.10128,
-              -0.03476
+              -0.12147,
+              -0.04815
             ],
             "axis": [
-              0.9079,
-              -0.08845,
-              0.40975
+              0.91123,
+              -0.10606,
+              0.39801
             ],
             "fowlerVec": [
               0.0,
-              -0.01766,
-              -0.10897
+              -0.04328,
+              -0.11216
             ]
           },
           "PortSlat0": {
@@ -8480,8 +8499,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.02261,
-              0.05861
+              -0.04301,
+              0.08302
             ]
           },
           "PortSlat1": {
@@ -8498,8 +8517,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.01367,
-              0.03543
+              -0.026,
+              0.05019
             ]
           },
           "StarboardSlat0": {
@@ -8516,8 +8535,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.02261,
-              0.05861
+              -0.04301,
+              0.08302
             ]
           },
           "StarboardSlat1": {
@@ -8534,8 +8553,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.01367,
-              0.03543
+              -0.026,
+              0.05019
             ]
           },
           "PortSpoilerInb": {
@@ -8619,8 +8638,8 @@
       "enginesLabel": "2× Pratt & Whitney PW1524G",
       "engineCount": 2,
       "meshOrigin": "FlightGear fgdata/AI/Aircraft/220/Models/223.ac",
-      "vertices": 35627,
-      "triangles": 35066,
+      "vertices": 36255,
+      "triangles": 35818,
       "portWingtip": [
         1.9519,
         0.0086,
@@ -8748,6 +8767,7 @@
         -2.335
       ],
       "glbPath": "assets/meshes/glb/A223.glb",
+      "wmeshPath": "assets/meshes/wmesh/A223.wmesh",
       "whiteTexturePath": "assets/textures/white/A223_WHITE.png",
       "emissiveMapPath": "assets/textures/pbr/A223_EMISSIVE.png",
       "normalMapPath": "assets/textures/pbr/A223_NORMAL.png",
@@ -8832,72 +8852,72 @@
             "kind": "flap",
             "origin": [
               0.47657,
-              -0.15645,
-              0.13541
+              -0.17941,
+              0.12009
             ],
             "axis": [
-              0.96037,
-              0.24517,
-              0.13258
+              0.92984,
+              0.34907,
+              0.11643
             ],
             "fowlerVec": [
               0.0,
-              -0.02352,
-              -0.14512
+              -0.05764,
+              -0.14937
             ]
           },
           "PortFlapOutb": {
             "kind": "flap",
             "origin": [
               1.10986,
-              -0.07355,
-              -0.04543
+              -0.08233,
+              -0.05684
             ],
             "axis": [
-              0.90413,
-              0.07572,
-              -0.4205
+              0.9096,
+              0.06458,
+              -0.41044
             ],
             "fowlerVec": [
               0.0,
-              -0.01485,
-              -0.09161
+              -0.03638,
+              -0.0943
             ]
           },
           "StarboardFlapInb": {
             "kind": "flap",
             "origin": [
               -0.47657,
-              -0.15688,
-              0.13556
+              -0.17968,
+              0.12023
             ],
             "axis": [
-              0.95982,
-              -0.24689,
-              -0.13336
+              0.92928,
+              -0.35033,
+              -0.1171
             ],
             "fowlerVec": [
               0.0,
-              -0.02366,
-              -0.14598
+              -0.05798,
+              -0.15026
             ]
           },
           "StarboardFlapOutb": {
             "kind": "flap",
             "origin": [
               -1.10986,
-              -0.07337,
-              -0.0456
+              -0.0823,
+              -0.05699
             ],
             "axis": [
-              0.90427,
-              -0.07558,
-              0.42022
+              0.90971,
+              -0.06466,
+              0.41017
             ],
             "fowlerVec": [
               0.0,
-              -0.01484,
-              -0.09157
+              -0.03637,
+              -0.09425
             ]
           },
           "PortSlat0": {
@@ -8914,8 +8934,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.01918,
-              0.0497
+              -0.03647,
+              0.07041
             ]
           },
           "PortSlat1": {
@@ -8932,8 +8952,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.01173,
-              0.0304
+              -0.02231,
+              0.04306
             ]
           },
           "StarboardSlat0": {
@@ -8950,8 +8970,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.01932,
-              0.05007
+              -0.03675,
+              0.07093
             ]
           },
           "StarboardSlat1": {
@@ -8968,8 +8988,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.01164,
-              0.03016
+              -0.02213,
+              0.04273
             ]
           },
           "PortSpoilerInb": {
@@ -9053,8 +9073,8 @@
       "enginesLabel": "2× CFM56-7B27 / LEAP-1B",
       "engineCount": 2,
       "meshOrigin": "FlightGear fgdata/AI/Aircraft/739/Models/73J.ac",
-      "vertices": 34823,
-      "triangles": 33561,
+      "vertices": 35451,
+      "triangles": 34313,
       "portWingtip": [
         1.7999,
         -0.1282,
@@ -9182,6 +9202,7 @@
         -2.1974
       ],
       "glbPath": "assets/meshes/glb/B739.glb",
+      "wmeshPath": "assets/meshes/wmesh/B739.wmesh",
       "whiteTexturePath": "assets/textures/white/B739_WHITE.png",
       "emissiveMapPath": "assets/textures/pbr/B739_EMISSIVE.png",
       "normalMapPath": "assets/textures/pbr/B739_NORMAL.png",
@@ -9287,72 +9308,72 @@
             "kind": "flap",
             "origin": [
               0.40951,
-              -0.25198,
-              -0.05724
+              -0.25562,
+              -0.07245
             ],
             "axis": [
-              0.96927,
-              0.06019,
-              0.23851
+              0.90465,
+              0.3753,
+              0.2019
             ],
             "fowlerVec": [
               0.0,
-              -0.02364,
-              -0.1458
+              -0.05791,
+              -0.15008
             ]
           },
           "PortFlapOutb": {
             "kind": "flap",
             "origin": [
               0.99162,
-              -0.20295,
-              -0.22873
+              -0.19465,
+              -0.24028
             ],
             "axis": [
-              0.91068,
-              0.08303,
-              -0.40469
+              0.91801,
+              0.03526,
+              -0.39498
             ],
             "fowlerVec": [
               0.0,
-              -0.01456,
-              -0.08979
+              -0.03566,
+              -0.09242
             ]
           },
           "StarboardFlapInb": {
             "kind": "flap",
             "origin": [
               -0.40951,
-              -0.25174,
-              -0.05581
+              -0.29099,
+              -0.07115
             ],
             "axis": [
-              0.96599,
-              -0.06224,
-              -0.25098
+              0.97068,
+              -0.07386,
+              -0.22874
             ],
             "fowlerVec": [
               0.0,
-              -0.02367,
-              -0.14603
+              -0.058,
+              -0.15031
             ]
           },
           "StarboardFlapOutb": {
             "kind": "flap",
             "origin": [
               -0.99162,
-              -0.20319,
-              -0.22873
+              -0.22886,
+              -0.24028
             ],
             "axis": [
-              0.91071,
-              -0.08254,
-              0.40471
+              0.91364,
+              -0.10359,
+              0.3931
             ],
             "fowlerVec": [
               0.0,
-              -0.01456,
-              -0.08979
+              -0.03566,
+              -0.09242
             ]
           },
           "PortSlat0": {
@@ -9369,8 +9390,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.01923,
-              0.04983
+              -0.03656,
+              0.07059
             ]
           },
           "PortSlat1": {
@@ -9387,8 +9408,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.01168,
-              0.03027
+              -0.02222,
+              0.04289
             ]
           },
           "StarboardSlat0": {
@@ -9405,8 +9426,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.01922,
-              0.0498
+              -0.03654,
+              0.07055
             ]
           },
           "StarboardSlat1": {
@@ -9423,8 +9444,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.01167,
-              0.03023
+              -0.02219,
+              0.04283
             ]
           },
           "PortSpoilerInb": {
@@ -9508,8 +9529,8 @@
       "enginesLabel": "2× CFM56-7B26",
       "engineCount": 2,
       "meshOrigin": "FlightGear fgdata/AI/Aircraft/738/Models/737-800.ac",
-      "vertices": 36181,
-      "triangles": 33045,
+      "vertices": 36485,
+      "triangles": 33477,
       "portWingtip": [
         1.952,
         -0.0939,
@@ -9637,6 +9658,7 @@
         -2.1674
       ],
       "glbPath": "assets/meshes/glb/B738.glb",
+      "wmeshPath": "assets/meshes/wmesh/B738.wmesh",
       "whiteTexturePath": "assets/textures/white/B738_WHITE.png",
       "emissiveMapPath": "assets/textures/pbr/B738_EMISSIVE.png",
       "normalMapPath": "assets/textures/pbr/B738_NORMAL.png",
@@ -9742,72 +9764,72 @@
             "kind": "flap",
             "origin": [
               0.4421,
-              -0.24845,
-              -0.00224
+              -0.27197,
+              -0.01811
             ],
             "axis": [
-              0.97088,
-              0.14817,
-              0.18825
+              0.97538,
+              0.1366,
+              0.17313
             ],
             "fowlerVec": [
               0.0,
-              -0.02505,
-              -0.15452
+              -0.06137,
+              -0.15904
             ]
           },
           "PortFlapOutb": {
             "kind": "flap",
             "origin": [
               1.0943,
-              -0.17832,
-              -0.19336
+              -0.1965,
+              -0.20502
             ],
             "axis": [
-              0.9171,
-              0.08789,
-              -0.38885
+              0.91989,
+              0.10152,
+              -0.37882
             ],
             "fowlerVec": [
               0.0,
-              -0.01582,
-              -0.09761
+              -0.03877,
+              -0.10047
             ]
           },
           "StarboardFlapInb": {
             "kind": "flap",
             "origin": [
               -0.4421,
-              -0.24845,
-              -0.00224
+              -0.27197,
+              -0.01811
             ],
             "axis": [
-              0.97088,
-              -0.14817,
-              -0.18825
+              0.97538,
+              -0.1366,
+              -0.17313
             ],
             "fowlerVec": [
               0.0,
-              -0.02505,
-              -0.15452
+              -0.06137,
+              -0.15904
             ]
           },
           "StarboardFlapOutb": {
             "kind": "flap",
             "origin": [
               -1.0943,
-              -0.17832,
-              -0.19336
+              -0.1965,
+              -0.20502
             ],
             "axis": [
-              0.9171,
-              -0.08789,
-              0.38885
+              0.91989,
+              -0.10152,
+              0.37882
             ],
             "fowlerVec": [
               0.0,
-              -0.01582,
-              -0.09761
+              -0.03877,
+              -0.10047
             ]
           },
           "PortSlat0": {
@@ -9824,8 +9846,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.02064,
-              0.05349
+              -0.03925,
+              0.07578
             ]
           },
           "PortSlat1": {
@@ -9842,8 +9864,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.01277,
-              0.03309
+              -0.02428,
+              0.04687
             ]
           },
           "StarboardSlat0": {
@@ -9860,8 +9882,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.02064,
-              0.05349
+              -0.03925,
+              0.07578
             ]
           },
           "StarboardSlat1": {
@@ -9878,8 +9900,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.01277,
-              0.03309
+              -0.02428,
+              0.04687
             ]
           },
           "PortSpoilerInb": {
@@ -9963,8 +9985,8 @@
       "enginesLabel": "2× GE CF34-10E",
       "engineCount": 2,
       "meshOrigin": "FlightGear fgdata/AI/Aircraft/E90/Models/E90.ac",
-      "vertices": 32805,
-      "triangles": 29159,
+      "vertices": 33437,
+      "triangles": 29911,
       "portWingtip": [
         1.7255,
         -0.0717,
@@ -10092,6 +10114,7 @@
         -2.335
       ],
       "glbPath": "assets/meshes/glb/E190.glb",
+      "wmeshPath": "assets/meshes/wmesh/E190.wmesh",
       "whiteTexturePath": "assets/textures/white/E190_WHITE.png",
       "emissiveMapPath": "assets/textures/pbr/E190_EMISSIVE.png",
       "normalMapPath": "assets/textures/pbr/E190_NORMAL.png",
@@ -10183,72 +10206,72 @@
             "kind": "flap",
             "origin": [
               0.42678,
-              -0.17476,
-              0.01356
+              -0.19959,
+              -0.00111
             ],
             "axis": [
-              0.98417,
-              0.12988,
-              0.12061
+              0.98569,
+              0.12807,
+              0.10961
             ],
             "fowlerVec": [
               0.0,
-              -0.02237,
-              -0.13797
+              -0.05479,
+              -0.14201
             ]
           },
           "PortFlapOutb": {
             "kind": "flap",
             "origin": [
               0.9729,
-              -0.12533,
-              -0.11251
+              -0.14328,
+              -0.12394
             ],
             "axis": [
-              0.9283,
-              0.06844,
-              -0.36549
+              0.93137,
+              0.08788,
+              -0.35331
             ],
             "fowlerVec": [
               0.0,
-              -0.01566,
-              -0.09658
+              -0.03836,
+              -0.09941
             ]
           },
           "StarboardFlapInb": {
             "kind": "flap",
             "origin": [
               -0.42678,
-              -0.17805,
-              0.01619
+              -0.20583,
+              0.00128
             ],
             "axis": [
-              0.98316,
-              -0.11837,
-              -0.13926
+              0.9875,
+              -0.09351,
+              -0.12692
             ],
             "fowlerVec": [
               0.0,
-              -0.02248,
-              -0.13865
+              -0.05507,
+              -0.14271
             ]
           },
           "StarboardFlapOutb": {
             "kind": "flap",
             "origin": [
               -0.9729,
-              -0.12757,
-              -0.11689
+              -0.14738,
+              -0.12791
             ],
             "axis": [
-              0.93152,
-              -0.07406,
-              0.35607
+              0.93367,
+              -0.09802,
+              0.34446
             ],
             "fowlerVec": [
               0.0,
-              -0.01547,
-              -0.09545
+              -0.03791,
+              -0.09825
             ]
           },
           "PortSlat0": {
@@ -10265,8 +10288,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.01832,
-              0.04747
+              -0.03484,
+              0.06725
             ]
           },
           "PortSlat1": {
@@ -10283,8 +10306,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.01081,
-              0.02802
+              -0.02056,
+              0.0397
             ]
           },
           "StarboardSlat0": {
@@ -10301,8 +10324,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.01832,
-              0.04747
+              -0.03484,
+              0.06725
             ]
           },
           "StarboardSlat1": {
@@ -10319,8 +10342,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.01081,
-              0.02802
+              -0.02056,
+              0.0397
             ]
           },
           "PortSpoilerInb": {
@@ -10404,8 +10427,8 @@
       "enginesLabel": "2× GE CF34-8C5 (Rear Fuselage)",
       "engineCount": 2,
       "meshOrigin": "FlightGear fgdata/AI/Aircraft/CR9/Models/CR9.ac",
-      "vertices": 33339,
-      "triangles": 31271,
+      "vertices": 33959,
+      "triangles": 32023,
       "portWingtip": [
         1.4381,
         -0.1261,
@@ -10533,6 +10556,7 @@
         -1.991
       ],
       "glbPath": "assets/meshes/glb/CRJ9.glb",
+      "wmeshPath": "assets/meshes/wmesh/CRJ9.wmesh",
       "whiteTexturePath": "assets/textures/white/CRJ9_WHITE.png",
       "emissiveMapPath": "assets/textures/pbr/CRJ9_EMISSIVE.png",
       "normalMapPath": "assets/textures/pbr/CRJ9_NORMAL.png",
@@ -10617,72 +10641,72 @@
             "kind": "flap",
             "origin": [
               0.32105,
-              -0.17036,
-              -0.20552
+              -0.19263,
+              -0.21656
             ],
             "axis": [
-              0.9844,
-              0.0476,
-              -0.16937
+              0.98331,
+              0.08852,
+              -0.15897
             ],
             "fowlerVec": [
               0.0,
-              -0.01987,
-              -0.12255
+              -0.04867,
+              -0.12614
             ]
           },
           "PortFlapOutb": {
             "kind": "flap",
             "origin": [
               0.74858,
-              -0.15244,
-              -0.32462
+              -0.16699,
+              -0.33238
             ],
             "axis": [
-              0.95589,
-              0.03847,
-              -0.2912
+              0.95719,
+              0.05114,
+              -0.28489
             ],
             "fowlerVec": [
               0.0,
-              -0.01343,
-              -0.08288
+              -0.03291,
+              -0.0853
             ]
           },
           "StarboardFlapInb": {
             "kind": "flap",
             "origin": [
               -0.32105,
-              -0.17324,
-              -0.20552
+              -0.19243,
+              -0.21656
             ],
             "axis": [
-              0.98342,
-              -0.06519,
-              0.1692
+              0.984,
+              -0.08021,
+              0.15908
             ],
             "fowlerVec": [
               0.0,
-              -0.01987,
-              -0.12255
+              -0.04867,
+              -0.12614
             ]
           },
           "StarboardFlapOutb": {
             "kind": "flap",
             "origin": [
               -0.74858,
-              -0.15308,
-              -0.32462
+              -0.16708,
+              -0.33238
             ],
             "axis": [
-              0.9558,
-              -0.04088,
-              0.29117
+              0.95717,
+              -0.05157,
+              0.28488
             ],
             "fowlerVec": [
               0.0,
-              -0.01343,
-              -0.08288
+              -0.03291,
+              -0.0853
             ]
           },
           "PortSlat0": {
@@ -10699,8 +10723,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.01089,
-              0.02821
+              -0.0207,
+              0.03996
             ]
           },
           "StarboardSlat0": {
@@ -10717,8 +10741,8 @@
             ],
             "slatVec": [
               0.0,
-              -0.01089,
-              0.02821
+              -0.0207,
+              0.03996
             ]
           },
           "PortSpoilerInb": {
@@ -10802,8 +10826,8 @@
       "enginesLabel": "2× Pratt & Whitney PW127M",
       "engineCount": 2,
       "meshOrigin": "FlightGear fgdata/AI/Aircraft/AT7/Models/AT7.ac",
-      "vertices": 19748,
-      "triangles": 22080,
+      "vertices": 19636,
+      "triangles": 22024,
       "portWingtip": [
         2.2065,
         0.1672,
@@ -10931,6 +10955,7 @@
         -2.335
       ],
       "glbPath": "assets/meshes/glb/AT72.glb",
+      "wmeshPath": "assets/meshes/wmesh/AT72.wmesh",
       "whiteTexturePath": "assets/textures/white/AT72_WHITE.png",
       "emissiveMapPath": "assets/textures/pbr/AT72_EMISSIVE.png",
       "normalMapPath": "assets/textures/pbr/AT72_NORMAL.png",
@@ -10994,72 +11019,72 @@
             "kind": "flap",
             "origin": [
               0.51549,
-              0.11377,
-              0.12955
+              0.07099,
+              0.11621
             ],
             "axis": [
-              0.96326,
-              -0.00257,
-              0.26855
+              0.96937,
+              -0.01563,
+              0.24511
             ],
             "fowlerVec": [
               0.0,
-              -0.0195,
-              -0.12031
+              -0.04778,
+              -0.12383
             ]
           },
           "PortFlapOutb": {
             "kind": "flap",
             "origin": [
               1.18723,
-              0.13066,
-              0.13873
+              0.09641,
+              0.12649
             ],
             "axis": [
-              0.99637,
-              0.035,
-              -0.07754
+              0.99617,
+              0.05686,
+              -0.06638
             ],
             "fowlerVec": [
               0.0,
-              -0.01621,
-              -0.10003
+              -0.03973,
+              -0.10296
             ]
           },
           "StarboardFlapInb": {
             "kind": "flap",
             "origin": [
               -0.51549,
-              0.11288,
-              0.12938
+              0.07147,
+              0.11606
             ],
             "axis": [
-              0.96301,
-              -0.00262,
-              -0.26947
+              0.96911,
+              0.01847,
+              -0.24595
             ],
             "fowlerVec": [
               0.0,
-              -0.01947,
-              -0.12013
+              -0.04771,
+              -0.12365
             ]
           },
           "StarboardFlapOutb": {
             "kind": "flap",
             "origin": [
               -1.18723,
-              0.13061,
-              0.13873
+              0.09626,
+              0.12649
             ],
             "axis": [
-              0.99638,
-              -0.03488,
-              0.07754
+              0.99619,
+              -0.05656,
+              0.06638
             ],
             "fowlerVec": [
               0.0,
-              -0.01621,
-              -0.10003
+              -0.03973,
+              -0.10296
             ]
           },
           "PortSpoilerInb": {
