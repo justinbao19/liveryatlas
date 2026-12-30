@@ -572,7 +572,7 @@ async function loadAirframePBRMaps(code) {
 function loadAirframeGLB(code) {
   if (glbCache.has(code)) return glbCache.get(code);
   const af = state.airframeMap.get(code);
-  const ver = encodeURIComponent(state.catalog?.version || "8.1.1");
+  const ver = encodeURIComponent(state.catalog?.version || "9.0.0");
   const url = `${af.glbPath}?v=${ver}`;
   const p = new Promise((resolve, reject) => {
     gltfLoader.load(url, (gltf) => resolve(gltf.scene), undefined, reject);
@@ -978,11 +978,13 @@ async function displayVariantIn3D(variant) {
           nm === "EngineIntakeDucts" ||
           nm === "EngineExhaustNozzles" ||
           nm === "Airframe3DWindowsDoors" ||
+          nm === "Airframe3DCockpitAndProbes" ||
           nm === "AirframeTitleDecals" ||
           nm === "HighLiftCoves" ||
           nm === "WingSpoilerBays" ||
           pName.includes("Gear") ||
           pName === "Airframe3DWindowsDoors" ||
+          pName === "Airframe3DCockpitAndProbes" ||
           pName === "AirframeTitleDecals" ||
           pName === "EngineExhaustNozzles" ||
           pName === "HighLiftCoves" ||
@@ -1968,6 +1970,21 @@ async function refreshCurrentModelMaterial(preloadedMaps = null, preloadedLivery
   });
   activeWindowGlassMat = winGlassMat;
 
+  const cockpitGlassMat = new THREE.MeshPhysicalMaterial({
+    name: "AirframePBR_CockpitGlass",
+    color: isClay ? new THREE.Color(0xBCC6CE) : new THREE.Color(0x07101B),
+    metalness: isClay ? 0.05 : 0.24,
+    roughness: isClay ? 0.24 : 0.02,
+    clearcoat: isClay ? 0.30 : 1.0,
+    clearcoatRoughness: 0.015,
+    envMapIntensity: isClay ? 1.0 : 2.35,
+    emissive: new THREE.Color(0x3A6E82),
+    emissiveIntensity: (!isClay && state.lights.cabin) ? (emInt * 0.26) : 0.0,
+    polygonOffset: true,
+    polygonOffsetFactor: -3,
+    polygonOffsetUnits: -3,
+  });
+
   const winShadeMat = new THREE.MeshPhysicalMaterial({
     name: "AirframePBR_WindowShade",
     color: isClay ? new THREE.Color(0xE1E5E8) : new THREE.Color(0xDFD9CE),
@@ -2025,7 +2042,10 @@ async function refreshCurrentModelMaterial(preloadedMaps = null, preloadedLivery
     if (afKey) {
       node.userData.airframeMatKey = afKey;
       if (afKey === "AirframePBR_WindowGlass") {
-        node.material = winGlassMat;
+        const isCockpitNode =
+          node.name === "Airframe3DCockpitAndProbes" ||
+          node.parent?.name === "Airframe3DCockpitAndProbes";
+        node.material = isCockpitNode ? cockpitGlassMat : winGlassMat;
         return;
       }
       if (afKey === "AirframePBR_WindowShade") {
@@ -2068,7 +2088,12 @@ async function refreshCurrentModelMaterial(preloadedMaps = null, preloadedLivery
       ) {
         node.material.side = THREE.DoubleSide;
       }
-      if (node.name === "Airframe3DWindowsDoors" || node.parent?.name === "Airframe3DWindowsDoors") {
+      if (
+        node.name === "Airframe3DWindowsDoors" ||
+        node.parent?.name === "Airframe3DWindowsDoors" ||
+        node.name === "Airframe3DCockpitAndProbes" ||
+        node.parent?.name === "Airframe3DCockpitAndProbes"
+      ) {
         node.material.polygonOffset = true;
         node.material.polygonOffsetFactor = -2;
         node.material.polygonOffsetUnits = -2;
@@ -3416,7 +3441,7 @@ async function boot() {
   initCockpitControls();
   initMetarConsoleControls();
 
-  const res = await fetch("./assets/catalog.json?v=8.1.1");
+  const res = await fetch("./assets/catalog.json?v=9.0.0");
   const catalog = await res.json();
   state.catalog = catalog;
 

@@ -45,6 +45,7 @@ from airframe_3d_refinement import (
     build_3d_fuselage_title_decal_patches,
 )
 from highlift_3d_builder import build_3d_articulated_highlift_surfaces
+from nose_cockpit_3d_builder import build_3d_cockpit_and_nose_probes
 
 ImageFile.LOAD_TRUNCATED_IMAGES = True
 
@@ -1089,6 +1090,13 @@ def parse_and_compile_sculpted_ac(spec, upstream_tags, retro_ids=None, meshes_on
     )
     if win_door_3d_prims:
         glb_parts.append(("Airframe3DWindowsDoors", (0.0, 0.0, 0.0), win_door_3d_prims, None))
+
+    # v9.0 True 3D Multi-Pane Curved Cockpit Windshields, Raccoon Mask, Wipers & 1:1 Pitot/AoA/TAT/Static Probes!
+    cockpit_probes_prims = build_3d_cockpit_and_nose_probes(
+        code, entry, prim_norm, prim_fns, fus_radius
+    )
+    if cockpit_probes_prims:
+        glb_parts.append(("Airframe3DCockpitAndProbes", (0.0, 0.0, 0.0), cockpit_probes_prims, None))
 
     # Conformal 3D Curved Fuselage Title & Airline Logo Decal Meshes (`2048x256` 32K-equivalent vector crispness!)
     decal_prims, decal_aspect = build_3d_fuselage_title_decal_patches(

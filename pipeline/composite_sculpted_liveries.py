@@ -1147,7 +1147,7 @@ def main():
     if "--catalog-only" in sys.argv and os.path.exists(OUT_CATALOG_PATH):
         with open(OUT_CATALOG_PATH, encoding="utf-8") as cf:
             prev_cat = json.load(cf)
-        prev_cat["version"] = "8.1.1"
+        prev_cat["version"] = "9.0.0"
         prev_cat["airframes"] = airframes
         with open(OUT_CATALOG_PATH, "w", encoding="utf-8") as cf:
             json.dump(prev_cat, cf, ensure_ascii=False, indent=2)
@@ -1372,7 +1372,7 @@ def main():
             pass
 
     catalog = {
-        "version": "8.1.1",
+        "version": "9.0.0",
         "stats": stats,
         "airframes": airframes,
         "airlines": out_airlines,

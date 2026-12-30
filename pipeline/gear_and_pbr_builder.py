@@ -964,6 +964,29 @@ def redraw_3d_projected_windows_doors_and_pbr(
                     kept_z_by_dk[dk_id].append(wzm)
                     win_items.append((s_val, wzm, wym, w_serial))
                     w_serial += 1
+
+            # Backfill ANY skipped mid-cabin 3D window slots (where gap = 1.55x..2.65x median pitch & NOT a door!)
+            for dk_id in (0, 1):
+                zs_dk = sorted(kept_z_by_dk[dk_id], reverse=True)
+                if len(zs_dk) < 6:
+                    continue
+                diffs = [zs_dk[i] - zs_dk[i + 1] for i in range(len(zs_dk) - 1) if 0.36 <= (zs_dk[i] - zs_dk[i + 1]) <= 0.85]
+                if not diffs:
+                    continue
+                p_med = float(np.median(diffs))
+                wym = deck_y_snap[dk_id]
+                for i in range(len(zs_dk) - 1):
+                    za, zb = zs_dk[i], zs_dk[i + 1]
+                    gap = za - zb
+                    if 1.55 * p_med <= gap <= 2.65 * p_med:
+                        n_slots = max(2, int(round(gap / p_med)))
+                        for k in range(1, n_slots):
+                            z_ins = za - (gap * k) / n_slots
+                            on_door = any(abs(z_ins - dz) < (dhw * 0.92) and abs(wym - dy) < (dhh * 0.95)
+                                          for dz, dy, dhw, dhh, _ in doors_per_side[s_val])
+                            if not on_door:
+                                win_items.append((s_val, z_ins, wym, w_serial))
+                                w_serial += 1
     else:
         decks = [(ym_main, zf_m - 0.55, za_m + 0.55)]
         if is_double_full:
